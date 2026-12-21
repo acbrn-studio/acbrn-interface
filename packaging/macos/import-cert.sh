@@ -18,12 +18,12 @@ if [[ -z "${APPLE_CERTIFICATE:-}" ]]; then
 fi
 
 TMP_BASE="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-TMP="$(mktemp -d "${TMP_BASE}/most-interface-signing.XXXXXX")"
+TMP="$(mktemp -d "${TMP_BASE}/acbrn-interface-signing.XXXXXX")"
 # Remove only the decoded certificate: the keychain lives in the same directory and codesign
 # needs it until the workflow's "Remove temporary keychain" step deletes it.
 trap 'rm -f "${CERT:-}"' EXIT
-KEYCHAIN="$TMP/most-interface-signing.keychain-db"
-CERT="$TMP/most-interface-signing.p12"
+KEYCHAIN="$TMP/acbrn-interface-signing.keychain-db"
+CERT="$TMP/acbrn-interface-signing.p12"
 KC_PASS="${KEYCHAIN_PASSWORD:-$(openssl rand -hex 24)}"
 
 printf '%s' "$APPLE_CERTIFICATE" | base64 --decode >"$CERT"

@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 [package]
 name = "figcraft-web"
-description = "Most Interface in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
+description = "A.CBRN! Interface in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ publish = false
 workspace = true
 
 [[bin]]
-name = "most-interface-web"
+name = "acbrn-interface-web"
 path = "src/main.rs"
 
 [dependencies]

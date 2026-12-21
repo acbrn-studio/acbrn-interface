@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! The `figcraft://` registration against a fake registry (tests never write the real one).
 
 use std::collections::BTreeMap;
@@ -37,15 +37,15 @@ fn exe(path: &str) -> PathBuf {
 
 #[test]
 fn registers_the_scheme_for_this_copy() {
-    let mut s = UrlScheme::new(Fake::default(), exe(r"C:\Apps\Most Interface\most-interface.exe"), true);
+    let mut s = UrlScheme::new(Fake::default(), exe(r"C:\Apps\A.CBRN! Interface\acbrn-interface.exe"), true);
     assert!(!s.registered());
     s.set(true).unwrap();
     assert!(s.registered());
     let reg = s.registry();
-    assert_eq!(reg.get(KEY, "").as_deref(), Some("URL:Most Interface invite link"));
+    assert_eq!(reg.get(KEY, "").as_deref(), Some("URL:A.CBRN! Interface invite link"));
     assert_eq!(reg.get(KEY, "URL Protocol").as_deref(), Some(""), "marks the key as a URL scheme");
-    assert_eq!(reg.get(&format!(r"{KEY}\DefaultIcon"), "").as_deref(), Some(r#""C:\Apps\Most Interface\most-interface.exe",0"#));
-    assert_eq!(reg.get(&format!(r"{KEY}\shell\open\command"), "").as_deref(), Some(r#""C:\Apps\Most Interface\most-interface.exe" "%1""#));
+    assert_eq!(reg.get(&format!(r"{KEY}\DefaultIcon"), "").as_deref(), Some(r#""C:\Apps\A.CBRN! Interface\acbrn-interface.exe",0"#));
+    assert_eq!(reg.get(&format!(r"{KEY}\shell\open\command"), "").as_deref(), Some(r#""C:\Apps\A.CBRN! Interface\acbrn-interface.exe" "%1""#));
     assert_eq!(reg.values.len(), 4, "nothing else is written");
     s.set(false).unwrap();
     assert!(!s.registered());
@@ -54,13 +54,13 @@ fn registers_the_scheme_for_this_copy() {
 
 #[test]
 fn leaves_another_copys_registration() {
-    let mut other = UrlScheme::new(Fake::default(), exe(r"C:\Other\most-interface.exe"), true);
+    let mut other = UrlScheme::new(Fake::default(), exe(r"C:\Other\acbrn-interface.exe"), true);
     other.set(true).unwrap();
     let reg = Fake { values: other.registry().values.clone(), deny: false };
-    let mut s = UrlScheme::new(reg, exe(r"C:\Apps\most-interface.exe"), true);
+    let mut s = UrlScheme::new(reg, exe(r"C:\Apps\acbrn-interface.exe"), true);
     assert!(!s.registered(), "another copy is the opener");
     s.set(false).unwrap();
-    assert_eq!(s.registry().get(&format!(r"{KEY}\shell\open\command"), "").as_deref(), Some(r#""C:\Other\most-interface.exe" "%1""#));
+    assert_eq!(s.registry().get(&format!(r"{KEY}\shell\open\command"), "").as_deref(), Some(r#""C:\Other\acbrn-interface.exe" "%1""#));
     // Turning it on takes it over.
     s.set(true).unwrap();
     assert!(s.registered());
@@ -68,7 +68,7 @@ fn leaves_another_copys_registration() {
 
 #[test]
 fn errors_are_reported() {
-    let mut s = UrlScheme::new(Fake { deny: true, ..Fake::default() }, exe(r"C:\Apps\most-interface.exe"), true);
+    let mut s = UrlScheme::new(Fake { deny: true, ..Fake::default() }, exe(r"C:\Apps\acbrn-interface.exe"), true);
     assert_eq!(s.set(true).unwrap_err(), "access denied");
     assert!(!s.registered());
 }
@@ -80,11 +80,11 @@ fn cargo_builds_are_not_installed() {
     let bin = target.join("release");
     std::fs::create_dir_all(&bin).unwrap();
     std::fs::write(target.join("CACHEDIR.TAG"), "Signature: 8a477f597d28d172789f06886806bc55").unwrap();
-    assert!(!installed_build(&bin.join("most-interface.exe")), "inside a Cargo build directory");
-    let installed = dir.join("Programs").join("Most Interface");
+    assert!(!installed_build(&bin.join("acbrn-interface.exe")), "inside a Cargo build directory");
+    let installed = dir.join("Programs").join("A.CBRN! Interface");
     std::fs::create_dir_all(&installed).unwrap();
     // Debug builds (these tests) never count as installed either.
-    assert_eq!(installed_build(&installed.join("most-interface.exe")), !cfg!(debug_assertions));
+    assert_eq!(installed_build(&installed.join("acbrn-interface.exe")), !cfg!(debug_assertions));
     let _ = std::fs::remove_dir_all(&dir);
     // The test binary itself runs from a Cargo build directory.
     assert!(!installed_build(&std::env::current_exe().unwrap()));

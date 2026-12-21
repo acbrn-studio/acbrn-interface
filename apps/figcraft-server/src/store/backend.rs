@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 use super::journal::flush_log;
 use super::team::team_admits;
 use super::{
@@ -134,7 +134,7 @@ impl Backend for Store {
         match same_secret(&hash(key), &hash(&self.key)) {
             true => Ok(()),
             false if self.cfg.hosting.open => {
-                Err("wrong server key (this server is open to the public: publish without a key, with an up-to-date Most Interface)".into())
+                Err("wrong server key (this server is open to the public: publish without a key, with an up-to-date A.CBRN! Interface)".into())
             }
             false => Err("wrong server key".into()),
         }

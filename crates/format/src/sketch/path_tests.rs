@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Sketch paths → editable vector networks; shape groups → shapes and boolean operations; stars
 //! and polygons.
 
@@ -236,7 +236,7 @@ fn open_operands_of_booleans_are_closed() {
 }
 
 /// Sketch draws a shape group in the group's style only: its operands' own borders go, so a
-/// Most Interface operand gives its area to the operation, not a stroke's band.
+/// A.CBRN! Interface operand gives its area to the operation, not a stroke's band.
 #[test]
 fn shape_group_operands_lose_their_borders() {
     let border = json!([{"_class": "border", "isEnabled": true, "fillType": 0, "color": color(0.0, 0.0, 0.0, 1.0), "position": 0, "thickness": 8}]);

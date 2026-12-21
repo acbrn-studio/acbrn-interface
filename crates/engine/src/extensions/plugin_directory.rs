@@ -1,4 +1,4 @@
-//! Plugins from a server's plugin directory (`most-interface-server`): listing it, installing and updating
+//! Plugins from a server's plugin directory (`acbrn-interface-server`): listing it, installing and updating
 //! plugins from it, and publishing and unpublishing them with the server's key. See
 //! `docs/plugins.md` and `docs/server.md`.
 //!
@@ -247,7 +247,7 @@ fn bundle_from_disk(cmd: &str, _path: &str) -> Result<Bundle> {
 /// Publish a plugin folder (or an installed plugin) as a new version (needs the server's key).
 fn publish(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "plugin.directory.publish";
-    let server = string(p, "server").ok_or_else(|| bad(cmd, "`server` required: ws://host:port/?key=… (`most-interface-server key` prints it)"))?;
+    let server = string(p, "server").ok_or_else(|| bad(cmd, "`server` required: ws://host:port/?key=… (`acbrn-interface-server key` prints it)"))?;
     let bundle = match (string(p, "path"), string(p, "plugin")) {
         (Some(path), _) => bundle_from_disk(cmd, &path)?,
         (None, Some(id)) => {
@@ -261,7 +261,7 @@ fn publish(s: &mut Session, p: &Value) -> Result<Value> {
                 }
             }
         }
-        (None, None) => return Err(bad(cmd, "pass `path` (a plugin folder or its most-interface-plugin.json) or `plugin` (an installed plugin's id)")),
+        (None, None) => return Err(bad(cmd, "pass `path` (a plugin folder or its acbrn-interface-plugin.json) or `plugin` (an installed plugin's id)")),
     };
     // Checked here too, for a clear message before anything is sent.
     bundle.check().map_err(|e| bad(cmd, e))?;
@@ -302,7 +302,7 @@ pub fn specs() -> Vec<CommandSpec> {
         spec!(
             "plugin.directory.publish",
             "Publish plugin to directory",
-            "{path (a plugin folder or its most-interface-plugin.json) | plugin (an installed plugin's id), server (ws://host:port/?key=…)} → {published: entry, server}",
+            "{path (a plugin folder or its acbrn-interface-plugin.json) | plugin (an installed plugin's id), server (ws://host:port/?key=…)} → {published: entry, server}",
             false,
             publish
         ),

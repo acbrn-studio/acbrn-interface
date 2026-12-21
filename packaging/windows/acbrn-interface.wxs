@@ -3,12 +3,12 @@
   <?ifndef HasCraftFontLicences ?>
   <?define HasCraftFontLicences=0 ?>
   <?endif?>
-  <Package Name="Most Interface" Manufacturer="Grupo MOST" Version="$(var.Version)" UpgradeCode="7F8B9827-D065-41B7-A514-2A454B21F484" Scope="perUserOrMachine" Compressed="yes" Language="1033">
-    <SummaryInformation Description="Most Interface interface design and prototyping tool" Manufacturer="Grupo MOST" />
+  <Package Name="A.CBRN! Interface" Manufacturer="A.CBRN! Creative Studio" Version="$(var.Version)" UpgradeCode="7F8B9827-D065-41B7-A514-2A454B21F484" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="A.CBRN! Interface interface design and prototyping tool" Manufacturer="A.CBRN! Creative Studio" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
-    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Most Interface is already installed." />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of A.CBRN! Interface is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- MSI caches this icon using its Id as the filename. Advertised shortcuts to an
@@ -17,15 +17,15 @@
     <Property Id="ARPPRODUCTICON" Value="FigcraftIcon.exe" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="CraftSuiteFolder" Name="Grupo MOST">
-        <Directory Id="INSTALLFOLDER" Name="Most Interface" />
+      <Directory Id="CraftSuiteFolder" Name="A.CBRN! Creative Studio">
+        <Directory Id="INSTALLFOLDER" Name="A.CBRN! Interface" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by FigcraftApp). -->
 
-    <Feature Id="Main" Title="Most Interface" Level="1">
+    <Feature Id="Main" Title="A.CBRN! Interface" Level="1">
       <?if $(var.HasCraftFontLicences) = 1 ?>
       <ComponentGroupRef Id="CraftFontLicences" />
       <?endif?>
@@ -45,12 +45,12 @@
     <WixVariable Id="WixUIDialogBmp" Value="$(var.DialogBmp)" />
 
     <!-- The full version (Version is numeric, so it drops a pre-release tag), shown on the wizard's
-         pages through most-interface.en-us.wxl. -->
+         pages through acbrn-interface.en-us.wxl. -->
     <Property Id="FigcraftVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the app, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Most Interface $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Most Interface" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="A.CBRN! Interface $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch A.CBRN! Interface" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#FigcraftExe]" />
     <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user, not as admin. -->
@@ -66,13 +66,13 @@
     <ComponentGroup Id="FigcraftFiles" Directory="INSTALLFOLDER">
       <Component Id="FigcraftApp" Guid="238228C3-4C1D-4B33-8C5D-C31B65BC2DA4">
         <File Id="FigcraftNotice" Source="$(var.BinDir)\NOTICE" KeyPath="no" />
-        <File Id="FigcraftExe" Source="$(var.BinDir)\most-interface.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Most Interface" Description="Most Interface interface design and prototyping" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="FigcraftIcon.exe" IconIndex="0" />
+        <File Id="FigcraftExe" Source="$(var.BinDir)\acbrn-interface.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="A.CBRN! Interface" Description="A.CBRN! Interface interface design and prototyping" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="FigcraftIcon.exe" IconIndex="0" />
         </File>
 
-        <!-- .mostinterface: Most Interface's own format; Most Interface is its default app. -->
-        <ProgId Id="Figcraft.Document" Description="Most Interface Document" Icon="FigcraftExe" IconIndex="0">
-          <Extension Id="most-interface" ContentType="application/x-most-interface">
+        <!-- .acbrninterface: A.CBRN! Interface's own format; A.CBRN! Interface is its default app. -->
+        <ProgId Id="Figcraft.Document" Description="A.CBRN! Interface Document" Icon="FigcraftExe" IconIndex="0">
+          <Extension Id="acbrn-interface" ContentType="application/x-acbrn-interface">
             <Verb Id="open" Command="Open" TargetFile="FigcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
@@ -83,27 +83,27 @@
         <RegistryValue Root="HKMU" Key="Software\Classes\.png\OpenWithProgids" Name="Figcraft.Image" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.jpg\OpenWithProgids" Name="Figcraft.Image" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.jpeg\OpenWithProgids" Name="Figcraft.Image" Value="" Type="string" />
-        <!-- Sketch files (opened as a copy; Most Interface doesn't save .sketch): "Open with" only too. -->
+        <!-- Sketch files (opened as a copy; A.CBRN! Interface doesn't save .sketch): "Open with" only too. -->
         <ProgId Id="Figcraft.Sketch" Description="Sketch Document" Icon="FigcraftExe" IconIndex="0" />
         <RegistryValue Root="HKMU" Key="Software\Classes\Figcraft.Sketch\shell\open\command" Value="&quot;[#FigcraftExe]&quot; &quot;%1&quot;" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.sketch\OpenWithProgids" Name="Figcraft.Sketch" Value="" Type="string" />
 
-        <!-- "Open with" app list and the Run dialog (Win+R "most-interface"). -->
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe" Name="FriendlyAppName" Value="Most Interface" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\shell\open\command" Value="&quot;[#FigcraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".mostinterface" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".svg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".png" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-interface.exe\SupportedTypes" Name=".sketch" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\most-interface.exe" Value="[#FigcraftExe]" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Most Interface" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <!-- "Open with" app list and the Run dialog (Win+R "acbrn-interface"). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe" Name="FriendlyAppName" Value="A.CBRN! Interface" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\shell\open\command" Value="&quot;[#FigcraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".acbrninterface" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".svg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".png" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-interface.exe\SupportedTypes" Name=".sketch" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\acbrn-interface.exe" Value="[#FigcraftExe]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\A.CBRN! Interface" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
       </Component>
 
 <?if $(var.HasCli) = 1 ?>
       <Component Id="FigcraftCli">
-        <File Id="FigcraftCliExe" Source="$(var.BinDir)\most-interface-cli.exe" KeyPath="yes" />
+        <File Id="FigcraftCliExe" Source="$(var.BinDir)\acbrn-interface-cli.exe" KeyPath="yes" />
       </Component>
 <?endif?>
     </ComponentGroup>

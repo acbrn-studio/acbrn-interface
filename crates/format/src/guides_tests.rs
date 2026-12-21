@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Ruler guides in `.mostinterface` files: a reopened page keeps its guides, and files saved with a
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! Ruler guides in `.acbrninterface` files: a reopened page keeps its guides, and files saved with a
 //! page's guides written twice open again (#1476).
 
 use figcraft_doc::{Document, Guide, NodeKind};

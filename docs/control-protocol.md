@@ -1,11 +1,11 @@
-<!-- Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
-# Most Interface control protocol
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
+# A.CBRN! Interface control protocol
 
 The desktop app can be driven by other programs (tests, scripts, `figcraft-cli mcp --attach`,
 sibling Crafting Apps) through a loopback socket:
 
 ```sh
-cargo run -p figcraft -- --control 7979 [file.mostinterface|file.svg|image]
+cargo run -p figcraft -- --control 7979 [file.acbrninterface|file.svg|image]
 ```
 
 The app listens on `127.0.0.1:<port>` only. Each connection carries **newline-delimited JSON**:
@@ -98,11 +98,11 @@ read or write root and written only inside a write root; anything else is an ord
 resolved as `docs/mcp.md` › Confining file access describes. A root that isn't an existing folder
 stops the app before its window opens, and so does any option the app doesn't know (a mistyped
 flag such as `--automation-write-roots` exits with `unknown option`, never starts unconfined).
-Confined work reaches no Most Interface or plugin server either: hosting, joining, publishing and
+Confined work reaches no A.CBRN! Interface or plugin server either: hosting, joining, publishing and
 sharing files, team libraries on a server and plugin directories are refused (`automation roots
 are set: commands don't reach the network …`). A root on a network share (a UNC path such as
 `\\server\share\…`, or a mounted network drive) is the exception: files read and written inside it,
-documents saved there included, go to that file server. Without the flags nothing changes. The flags arrived in Most Interface 0.7.0: 0.6.0 and earlier ignore
+documents saved there included, go to that file server. Without the flags nothing changes. The flags arrived in A.CBRN! Interface 0.7.0: 0.6.0 and earlier ignore
 them and confine nothing.
 
 Not confined: opening the files given on the command line when the app starts and the documents
@@ -222,7 +222,7 @@ returns one level of children.
 
 ### `ui.inspect {}`
 
-UI state: panels and tabs (`panels`: the `left` and `right` panels' widths as asked for and whether the left one is closed, `leftCollapsed`), the cursor the canvas shows (`cursor`: a CSS cursor name such as `default`, `crosshair`, `ew-resize`, `grab`, `copy`, `not-allowed`, `zoom-in`, or one Most Interface draws: `rotate <degrees>`, `pen`, `pen-close`, `pen-add`, `pen-bend`, `eyedropper`, `comment`; `null` while the pointer is elsewhere or over something with a cursor of its own, a ruler guide or a gradient handle; the engine's own hint is `tool.overlay.cursor`), current tool (`tool`: its id, overlay hints and, for a selected
+UI state: panels and tabs (`panels`: the `left` and `right` panels' widths as asked for and whether the left one is closed, `leftCollapsed`), the cursor the canvas shows (`cursor`: a CSS cursor name such as `default`, `crosshair`, `ew-resize`, `grab`, `copy`, `not-allowed`, `zoom-in`, or one A.CBRN! Interface draws: `rotate <degrees>`, `pen`, `pen-close`, `pen-add`, `pen-bend`, `eyedropper`, `comment`; `null` while the pointer is elsewhere or over something with a cursor of its own, a ruler guide or a gradient handle; the engine's own hint is `tool.overlay.cursor`), current tool (`tool`: its id, overlay hints and, for a selected
 ellipse, its arc handles `arcHandles`, for a selected rectangle, frame, polygon or star, its corner radius and ratio handles `shapeHandles`; see [mcp.md](mcp.md#measuring-the-scale-tool-arc-handles-and-selecting)), canvas rect, dialogs, view, timings (`frameMs`,
 `renderMs`), frames drawn since start or the last `ui.set {resetFrameStats: true}` (`framesDrawn`;
 an idle window draws none), how long building them took (`frameTimes`: `{frames, meanMs, maxMs}`, the
@@ -445,19 +445,19 @@ figcraft --control $port &
 exec 3<>/dev/tcp/127.0.0.1/$port
 echo '{"id":1,"method":"engine.execute","params":{"command":"frame.create","params":{"preset":"iPhone 16","x":0,"y":0}}}' >&3
 read -r reply <&3; echo "$reply"
-echo '{"id":2,"method":"ui.screenshot","params":{"path":"/tmp/most-interface.png"}}' >&3
+echo '{"id":2,"method":"ui.screenshot","params":{"path":"/tmp/acbrn-interface.png"}}' >&3
 read -r reply <&3; echo "$reply"
 ```
 
 For agents, prefer the MCP server (`figcraft-cli mcp --attach 7979`, see `docs/mcp.md`): it wraps
 these methods in documented tools and returns images inline.
 
-## In the browser: `window.mostinterface`
+## In the browser: `window.acbrninterface`
 
 The web build has no TCP server (a page can't listen on a socket), so it offers the same methods to the
-page itself, as promises on `window.mostinterface` (`apps/figcraft-web/src/api.rs`). An agent driving Most Interface in a
+page itself, as promises on `window.acbrninterface` (`apps/figcraft-web/src/api.rs`). An agent driving A.CBRN! Interface in a
 browser tab, or a host app showing it in an `<iframe>`, uses the commands it would send to the desktop
-app. It is opt-in: the page installs `window.mostinterface` only when its URL has a `control` query entry
+app. It is opt-in: the page installs `window.acbrninterface` only when its URL has a `control` query entry
 (`index.html?control`, which can be combined with other flags: `?webgl&control`).
 
 | Call | |

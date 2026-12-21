@@ -1,4 +1,4 @@
-//! `most-interface-server`: see `docs/server.md`, or run it with `--help`.
+//! `acbrn-interface-server`: see `docs/server.md`, or run it with `--help`.
 
 use std::process::ExitCode;
 
@@ -9,7 +9,7 @@ fn main() -> ExitCode {
     let cli = match cli::parse(&args) {
         Ok(c) => c,
         Err(e) => {
-            eprintln!("most-interface-server: {e}\n(figcraft-server --help lists what it takes)");
+            eprintln!("acbrn-interface-server: {e}\n(figcraft-server --help lists what it takes)");
             return ExitCode::from(2);
         }
     };
@@ -20,7 +20,7 @@ fn main() -> ExitCode {
                 ExitCode::SUCCESS
             }
             Err(e) => {
-                eprintln!("most-interface-server: {e}");
+                eprintln!("acbrn-interface-server: {e}");
                 ExitCode::FAILURE
             }
         };

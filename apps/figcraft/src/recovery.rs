@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Recovery copies, so a crash, a forced quit or a power cut loses at most a few seconds of work.
 //!
-//! While the app runs, each document with unsaved changes is copied to `Recovery/<pid>/<uid>.mostinterface`
+//! While the app runs, each document with unsaved changes is copied to `Recovery/<pid>/<uid>.figcraft`
 //! in the config folder, in the background, at most every [`INTERVAL`] seconds, and the copy goes
 //! once the document is saved or closed. The app holds a lock on its folder. At startup, the folders
 //! whose lock is free belong to runs that ended without closing: their copies open again as
@@ -182,7 +182,7 @@ impl Recovery {
     /// Copy every document with unsaved changes; `wait`: before returning (after a panic).
     pub fn write(&mut self, s: &Session, wait: bool) {
         for d in &s.docs {
-            let path = self.dir.join(format!("{}.mostinterface", d.uid));
+            let path = self.dir.join(format!("{}.{COPY_EXT}", d.uid));
             let note = path.with_extension(ONLINE);
             if !needs_copy(s, d) {
                 if let Some(mut w) = self.written.remove(&d.uid) {
@@ -239,7 +239,7 @@ impl Recovery {
             let keep = open.contains(uid);
             if !keep {
                 w.join();
-                let _ = std::fs::remove_file(dir.join(format!("{uid}.mostinterface")));
+                let _ = std::fs::remove_file(dir.join(format!("{uid}.{COPY_EXT}")));
                 let _ = std::fs::remove_file(dir.join(format!("{uid}.{ONLINE}")));
             }
             keep
@@ -291,6 +291,11 @@ fn remove_kept(w: Waiting) {
         let _ = std::fs::remove_dir(dir);
     }
 }
+
+/// The extension of each recovered copy (an internal file nobody opens by hand). Writing and
+/// reading must agree, or a crashed run's copies are never found again: the earlier rename wrote
+/// one extension and looked for another.
+const COPY_EXT: &str = "figcraft";
 
 /// The extension of the note beside the copy of a document that is one of your online files.
 const ONLINE: &str = "online";
@@ -362,7 +367,7 @@ pub fn recover_all(root: &Path, s: &mut Session) -> Recovered {
     let mut out = Recovered::default();
     let Ok(entries) = std::fs::read_dir(root) else { return out };
     let mut open = |file: &Path, lock: Option<&Arc<File>>, s: &mut Session| {
-        if file.extension().is_none_or(|e| e != "figcraft") {
+        if file.extension().is_none_or(|e| e != COPY_EXT) {
             return;
         }
         // One of your online files comes back from its server, its copy kept until then.
@@ -413,7 +418,7 @@ pub fn recover_all(root: &Path, s: &mut Session) -> Recovered {
             }
         }
         // The notes go with their copies (one whose copy stays, stays with it).
-        for f in files.iter().filter(|f| f.extension().is_some_and(|e| e == ONLINE) && !f.with_extension("figcraft").exists()) {
+        for f in files.iter().filter(|f| f.extension().is_some_and(|e| e == ONLINE) && !f.with_extension(COPY_EXT).exists()) {
             let _ = std::fs::remove_file(f);
         }
         // Empty now unless a copy couldn't be read, or is kept (its lock held).

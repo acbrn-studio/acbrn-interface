@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-# Install or upgrade most-interface-server on a Debian or Ubuntu machine, behind Caddy (TLS), as a
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Install or upgrade acbrn-interface-server on a Debian or Ubuntu machine, behind Caddy (TLS), as a
 # server open to the public. See docs/server.md ("Running a public server").
 #
-#   sudo ./install.sh --host most-interface.example.com --email you@example.com
+#   sudo ./install.sh --host acbrn-interface.example.com --email you@example.com
 #
 # The binary comes from this folder when it is an unpacked release archive; else it is built from
 # the source tree around this script (a copy of the repository); else it is the latest release for
 # this machine (checked against SHA256SUMS.txt); else it is built from a fresh clone of the latest
 # release tag. Builds run as an unprivileged user, with a temporary swap file under 2 GB of memory.
-# It makes the `most-interface` user, its data directory and /etc/most-interface-server/server.toml (only when
+# It makes the `acbrn-interface` user, its data directory and /etc/acbrn-interface-server/server.toml (only when
 # missing: your edits are kept), installs the systemd units and its own Caddy site, opens SSH, 80
 # and 443 in ufw and starts it all. Safe to run again: it upgrades and restarts only on change.
 #
@@ -28,17 +28,17 @@
 #   -h, --help         this text
 set -euo pipefail
 
-REPO="mapachstudio/most-interface"
-CONFIG_DIR=/etc/most-interface-server
+REPO="acbrn-studio/acbrn-interface"
+CONFIG_DIR=/etc/acbrn-interface-server
 CONFIG="$CONFIG_DIR/server.toml"
-DATA=/var/lib/most-interface-server
-BIN=/usr/local/bin/most-interface-server
-BUILD=/var/cache/most-interface-build
-BUILDER=most-interface-build
+DATA=/var/lib/acbrn-interface-server
+BIN=/usr/local/bin/acbrn-interface-server
+BUILD=/var/cache/acbrn-interface-build
+BUILDER=acbrn-interface-build
 # Root's own work (downloads, its clone, the swap file, the built binary once copied out): never
 # a place the build user can touch.
-WORK=/var/cache/most-interface-install
-SERVICE=most-interface-server
+WORK=/var/cache/acbrn-interface-install
+SERVICE=acbrn-interface-server
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The source tree this script sits in (packaging/server/ of a copy or checkout), if any.
 LOCAL_SRC=""
@@ -61,19 +61,19 @@ say() { printf '==> %s\n' "$*"; }
 warn() { printf 'install.sh: warning: %s\n' "$*" >&2; }
 die() { printf 'install.sh: %s\n' "$*" >&2; exit 1; }
 
-MARK="# most-interface-server (install.sh)"
+MARK="# acbrn-interface-server (install.sh)"
 
 caddy_main() { # caddy_main FILE EMAIL: the main Caddyfile to install, on stdout
   local file="$1" email="$2"
-  if [[ -f "$file" ]] && grep -qE '^[[:space:]]*import[[:space:]]+most-interface-server\.caddy[[:space:]]*$' "$file"; then
+  if [[ -f "$file" ]] && grep -qE '^[[:space:]]*import[[:space:]]+acbrn-interface-server\.caddy[[:space:]]*$' "$file"; then
     cat "$file" # it imports our site already: kept exactly as it is
   elif [[ ! -f "$file" ]] || ! grep -qvE '^[[:space:]]*(#|$|:80|\{|\}|root|file_server)' "$file"; then
     # Missing, or only the example site the package ships: ours, with the certificate email.
-    printf '%s\n{\n\temail %s\n}\n\nimport most-interface-server.caddy\n' "$MARK" "$email"
+    printf '%s\n{\n\temail %s\n}\n\nimport acbrn-interface-server.caddy\n' "$MARK" "$email"
   else
     # Someone else's sites: kept, with one line added that imports ours.
     cat "$file"
-    printf '\nimport most-interface-server.caddy\n'
+    printf '\nimport acbrn-interface-server.caddy\n'
   fi
 }
 
@@ -112,10 +112,10 @@ ask() { # ask VAR "question" FLAG: read an answer from the terminal when the val
     printf -v "$var" '%s' "$answer"
   fi
 }
-ask HOST "DNS name people will use (e.g. most-interface.example.com):" "--host"
+ask HOST "DNS name people will use (e.g. acbrn-interface.example.com):" "--host"
 ask EMAIL "Email for Let's Encrypt and the abuse contact shown to users:" "--email"
 case "$HOST" in
-  "" | *[!A-Za-z0-9.-]* | .* | *. ) die "--host must be a DNS name like most-interface.example.com" ;;
+  "" | *[!A-Za-z0-9.-]* | .* | *. ) die "--host must be a DNS name like acbrn-interface.example.com" ;;
   *) ;;
 esac
 case "$EMAIL" in
@@ -154,7 +154,7 @@ from_release() { # download and check the release archive; sets NEW_BIN and FILE
     version="$(curl --proto '=https' -fsSL "https://api.github.com/repos/$REPO/releases/latest" | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p' | head -n 1)" || return 1
     [[ -n "$version" ]] || return 1
   fi
-  name="most-interface-server-$version-linux-$ARCH"
+  name="acbrn-interface-server-$version-linux-$ARCH"
   dir="$WORK/release"
   rm -rf "$dir"
   mkdir -p "$dir"
@@ -163,7 +163,7 @@ from_release() { # download and check the release archive; sets NEW_BIN and FILE
   curl --proto '=https' -fsSL -o "$dir/SHA256SUMS.txt" "https://github.com/$REPO/releases/download/v$version/SHA256SUMS.txt" || return 1
   (cd "$dir" && grep " $name.tar.gz\$" SHA256SUMS.txt | sha256sum -c --quiet -) || die "the download doesn't match SHA256SUMS.txt"
   tar -C "$dir" -xzf "$dir/$name.tar.gz"
-  NEW_BIN="$dir/$name/most-interface-server"
+  NEW_BIN="$dir/$name/acbrn-interface-server"
   FILES="$dir/$name"
 }
 
@@ -234,31 +234,31 @@ from_source() { # build the source tree around this script, else a fresh clone; 
   SWAP=""
   # Copied out with the build user's rights into a file root made: a link the build user planted
   # can't make root read (or install) anything else.
-  NEW_BIN="$WORK/most-interface-server.built"
+  NEW_BIN="$WORK/acbrn-interface-server.built"
   rm -f "$NEW_BIN"
-  as_builder cat "$BUILD/target/release/most-interface-server" >"$NEW_BIN" || die "the build left no binary"
+  as_builder cat "$BUILD/target/release/acbrn-interface-server" >"$NEW_BIN" || die "the build left no binary"
   chmod 755 "$NEW_BIN"
   FILES="$src/packaging/server"
 }
 
-if [[ -x "$HERE/most-interface-server" ]] && [[ "$FROM_SOURCE" = false ]]; then
-  NEW_BIN="$HERE/most-interface-server" # run from an unpacked release archive
+if [[ -x "$HERE/acbrn-interface-server" ]] && [[ "$FROM_SOURCE" = false ]]; then
+  NEW_BIN="$HERE/acbrn-interface-server" # run from an unpacked release archive
 elif [[ -n "$LOCAL_SRC" ]] && [[ -z "$VERSION" ]]; then
   from_source # the source copied to (or checked out on) this machine, as it is
 elif [[ "$FROM_SOURCE" = true ]] || ! from_release; then
   [[ "$FROM_SOURCE" = true ]] || say "No release archive for linux-$ARCH: building from source instead"
   from_source
 fi
-[[ -x "$NEW_BIN" ]] || die "no most-interface-server binary to install"
+[[ -x "$NEW_BIN" ]] || die "no acbrn-interface-server binary to install"
 # The units and the Caddyfile beside this script when it has them (a checkout or an archive).
-[[ -f "$HERE/most-interface-backup.timer" ]] && FILES="$HERE"
-for f in most-interface-server.service Caddyfile most-interface-backup.service most-interface-backup.timer; do
+[[ -f "$HERE/acbrn-interface-backup.timer" ]] && FILES="$HERE"
+for f in acbrn-interface-server.service Caddyfile acbrn-interface-backup.service acbrn-interface-backup.timer; do
   [[ -f "$FILES/$f" ]] || die "$FILES/$f is missing"
 done
 
 # The server's own account runs the binary, from here on too (root never runs what was built).
-id -u most-interface >/dev/null 2>&1 || useradd --system --home-dir "$DATA" --shell /usr/sbin/nologin most-interface
-as_server() { runuser -u most-interface -- "$@"; }
+id -u acbrn-interface >/dev/null 2>&1 || useradd --system --home-dir "$DATA" --shell /usr/sbin/nologin acbrn-interface
+as_server() { runuser -u acbrn-interface -- "$@"; }
 
 CHANGED=false
 if ! cmp -s "$NEW_BIN" "$BIN"; then
@@ -269,12 +269,12 @@ if ! cmp -s "$NEW_BIN" "$BIN"; then
 fi
 
 # --- Data and settings ----------------------------------------------------------------------
-install -d -o most-interface -g most-interface -m 700 "$DATA"
+install -d -o acbrn-interface -g acbrn-interface -m 700 "$DATA"
 install -d -m 755 "$CONFIG_DIR"
 if [[ ! -f "$CONFIG" ]]; then
   say "Writing $CONFIG"
   {
-    printf '# most-interface-server settings (docs/server.md, "Configuration"). install.sh never overwrites this file.\n'
+    printf '# acbrn-interface-server settings (docs/server.md, "Configuration"). install.sh never overwrites this file.\n'
     printf 'listen = "127.0.0.1:47900"\n'
     printf 'data = "%s"\n' "$DATA"
     printf 'public_url = "wss://%s/"\n' "$HOST"
@@ -304,7 +304,7 @@ if [[ ! -f "$CONFIG" ]]; then
   CHANGED=true
 fi
 as_server "$BIN" --config "$CONFIG" check >/dev/null ||
-  die "$CONFIG isn't right for this most-interface-server (see above; a release older than open hosting needs --from-source)"
+  die "$CONFIG isn't right for this acbrn-interface-server (see above; a release older than open hosting needs --from-source)"
 
 install_file() { # install_file SOURCE TARGET MODE: true when it changed
   local source="$1" target="$2" mode="$3"
@@ -314,37 +314,37 @@ install_file() { # install_file SOURCE TARGET MODE: true when it changed
 
 # --- systemd --------------------------------------------------------------------------------
 UNITS=false
-install_file "$FILES/most-interface-server.service" /etc/systemd/system/most-interface-server.service 644 && UNITS=true
-install_file "$FILES/most-interface-backup.service" /etc/systemd/system/most-interface-backup.service 644 && UNITS=true
-install_file "$FILES/most-interface-backup.timer" /etc/systemd/system/most-interface-backup.timer 644 && UNITS=true
+install_file "$FILES/acbrn-interface-server.service" /etc/systemd/system/acbrn-interface-server.service 644 && UNITS=true
+install_file "$FILES/acbrn-interface-backup.service" /etc/systemd/system/acbrn-interface-backup.service 644 && UNITS=true
+install_file "$FILES/acbrn-interface-backup.timer" /etc/systemd/system/acbrn-interface-backup.timer 644 && UNITS=true
 if [[ "$UNITS" = true ]]; then
   systemctl daemon-reload
   CHANGED=true
 fi
 systemctl enable --quiet "$SERVICE"
 if [[ "$CHANGED" = true ]] || ! systemctl is-active --quiet "$SERVICE"; then
-  say "Starting most-interface-server"
+  say "Starting acbrn-interface-server"
   systemctl restart "$SERVICE"
 fi
 if [[ "$BACKUPS" = true ]]; then
-  systemctl enable --now --quiet most-interface-backup.timer
+  systemctl enable --now --quiet acbrn-interface-backup.timer
 fi
 
 # --- Caddy ----------------------------------------------------------------------------------
 # Our site lives in a file of its own; the main Caddyfile only imports it (caddy_main). A
 # Caddyfile with other sites is never replaced: it only gains the import line, once.
 CADDYFILE=/etc/caddy/Caddyfile
-SITE_FILE=/etc/caddy/most-interface-server.caddy
+SITE_FILE=/etc/caddy/acbrn-interface-server.caddy
 SITE="$(mktemp)"
 MAIN="$(mktemp)"
 {
   printf '%s: written by packaging/server/install.sh (run it again to update).\n' "$MARK"
-  sed -e '/^#/d' -e "s/most-interface\.example\.com/$HOST/" "$FILES/Caddyfile" | sed -e '/./,$!d'
+  sed -e '/^#/d' -e "s/acbrn-interface\.example\.com/$HOST/" "$FILES/Caddyfile" | sed -e '/./,$!d'
 } >"$SITE"
 caddy_main "$CADDYFILE" "$EMAIL" >"$MAIN"
 CADDY_CHANGED=false
 for f in "$CADDYFILE" "$SITE_FILE"; do
-  if [[ -f "$f" ]]; then cp -p "$f" "$f.before-most-interface"; else rm -f "$f.before-most-interface"; fi
+  if [[ -f "$f" ]]; then cp -p "$f" "$f.before-acbrn-interface"; else rm -f "$f.before-acbrn-interface"; fi
 done
 install_file "$SITE" "$SITE_FILE" 644 && CADDY_CHANGED=true
 install_file "$MAIN" "$CADDYFILE" 644 && CADDY_CHANGED=true
@@ -352,7 +352,7 @@ rm -f "$SITE" "$MAIN"
 if [[ "$CADDY_CHANGED" = true ]]; then
   if ! caddy validate --config "$CADDYFILE" --adapter caddyfile >/dev/null 2>&1; then
     for f in "$CADDYFILE" "$SITE_FILE"; do
-      if [[ -f "$f.before-most-interface" ]]; then cp -p "$f.before-most-interface" "$f"; else rm -f "$f"; fi
+      if [[ -f "$f.before-acbrn-interface" ]]; then cp -p "$f.before-acbrn-interface" "$f"; else rm -f "$f"; fi
     done
     die "Caddy doesn't accept the new configuration (the old one is back; see: caddy validate --config $CADDYFILE)"
   fi
@@ -393,13 +393,13 @@ for _ in $(seq 1 50); do
   curl -fs http://127.0.0.1:47900/healthz >/dev/null && break
   sleep 0.2
 done
-curl -fs http://127.0.0.1:47900/healthz >/dev/null || die "most-interface-server isn't answering: journalctl -u $SERVICE"
-ADMIN="sudo -u most-interface most-interface-server --config $CONFIG"
+curl -fs http://127.0.0.1:47900/healthz >/dev/null || die "acbrn-interface-server isn't answering: journalctl -u $SERVICE"
+ADMIN="sudo -u acbrn-interface acbrn-interface-server --config $CONFIG"
 cat <<EOF
 
-most-interface-server is running behind Caddy.
+acbrn-interface-server is running behind Caddy.
 
-  Publish:   in Most Interface, Share > Publish to server..., address wss://$HOST/
+  Publish:   in A.CBRN! Interface, Share > Publish to server..., address wss://$HOST/
              $(if [[ "$OPEN" = true ]]; then echo "(open to the public: no key needed; each file gets an owner token)"; else echo "(with the key: $ADMIN key)"; fi)
   Check:     curl https://$HOST/healthz      (once DNS points here and Caddy has its certificate)
   Logs:      journalctl -u $SERVICE -f
@@ -410,7 +410,7 @@ most-interface-server is running behind Caddy.
              $ADMIN block-ip ADDRESS      (unblock-ip, blocked)
   Server key: $ADMIN key
   Settings:  $CONFIG (then: systemctl restart $SERVICE)
-  Backups:   systemctl enable --now most-interface-backup.timer   (nightly, to /var/backups/most-interface-server;
+  Backups:   systemctl enable --now acbrn-interface-backup.timer   (nightly, to /var/backups/acbrn-interface-server;
              the archives hold every file and the server key: keep them as private as the server)
   Upgrade:   run this script again
 

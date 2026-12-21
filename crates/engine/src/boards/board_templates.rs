@@ -1,8 +1,8 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Board templates: ready-made layouts (a retrospective, a brainstorm, a weekly planner, a flow
 //! chart, a kanban board) placed on a board as ordinary board objects in one undo step. They are
 //! built in code by running the board commands, so everything in them edits like anything else on
-//! the board; their wording is Most Interface's own.
+//! the board; their wording is A.CBRN! Interface's own.
 
 use std::sync::Arc;
 

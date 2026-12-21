@@ -1,10 +1,10 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! `figcraft-cli export --format pdf` and `convert … .pdf` end to end.
 
 use std::process::Command;
 
 fn bin() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_most-interface-cli"))
+    Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"))
 }
 
 fn pages(pdf: &[u8]) -> usize {
@@ -28,7 +28,7 @@ fn pdf_export_one_page_per_frame() {
         .join("\n"),
     )
     .unwrap();
-    let file = d.join("doc.mostinterface");
+    let file = d.join("doc.acbrninterface");
     let out = bin().arg("run").arg(&script).arg("--out").arg(&file).output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
 

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Plugins: runs are one undo step and roll back when they fail, permissions and the host's own
 //! limits are enforced, fuel and memory are capped, and junk never gets in. Test plugins are
 //! assembled from WAT text: each makes a fixed list of command calls.
@@ -184,13 +184,13 @@ fn files_dialogs_history_and_plugins_are_off_limits() {
     let a = rect(&mut s, 0.0);
     ex(&mut s, "select.set", json!({"ids": [a]}));
     let dir = std::env::temp_dir().join(format!("figcraft-plugin-deny-{}", std::process::id()));
-    let target = dir.join("stolen.mostinterface").to_string_lossy().into_owned();
+    let target = dir.join("stolen.acbrninterface").to_string_lossy().into_owned();
     let refused = [
         ("file.saveAs", json!({"path": target})),
         ("file.open", json!({"path": "C:/Windows/win.ini"})),
         ("image.place", json!({"path": "secret.png"})),
         ("text.loadFont", json!({"path": "/etc/hosts"})),
-        ("library.add", json!({"path": "lib.mostinterface"})),
+        ("library.add", json!({"path": "lib.acbrninterface"})),
         ("plugin.run", json!({"id": "org.test.deny"})),
         ("plugin.remove", json!({"id": "org.test.deny"})),
         ("edit.undo", json!({})),
@@ -201,7 +201,7 @@ fn files_dialogs_history_and_plugins_are_off_limits() {
         ("codeConnect.import", json!({"path": "/etc/passwd"})),
         ("component.playground", json!({"id": a, "path": target})),
         ("variable.import", json!({"variables": "/etc/passwd"})),
-        ("collab.recoverFile", json!({"path": "copy.mostinterface", "file": "x", "session": 1, "client": 1, "seq": 0})),
+        ("collab.recoverFile", json!({"path": "copy.acbrninterface", "file": "x", "session": 1, "client": 1, "seq": 0})),
         ("window.new", json!({"path": "C:/Windows/win.ini"})),
         ("doc.switch", json!({"index": 0})),
         ("pref.keepTool", json!({})),
@@ -330,7 +330,7 @@ fn junk_manifests_and_modules_are_refused() {
         json!({"manifest": "{ not json", "wasm": b64(&ok)}),
         json!({"manifest": 7, "wasm": b64(&ok)}),
         json!({"manifest": manifest("org.test.x", "write", &[])}),
-        json!({"path": "Z:/definitely/not/here/most-interface-plugin.json"}),
+        json!({"path": "Z:/definitely/not/here/acbrn-interface-plugin.json"}),
         json!({"path": 5}),
         json!({"manifest": manifest("org.test.x", "write", &[]), "wasm": "A".repeat(23_000_000)}),
     ];
@@ -372,14 +372,14 @@ fn development_plugins_load_from_a_manifest_and_reload_their_module() {
     let dir = TempDir(std::env::temp_dir().join(format!("figcraft-plugin-dev-{}", std::process::id())));
     std::fs::create_dir_all(&dir.0).unwrap();
     let write_module = |calls: &[(&str, Value)]| std::fs::write(dir.0.join("plugin.wasm"), script(calls, OnRefusal::Fail, "")).unwrap();
-    std::fs::write(dir.0.join("most-interface-plugin.json"), manifest("org.test.dev", "write", &[]).to_string()).unwrap();
+    std::fs::write(dir.0.join("acbrn-interface-plugin.json"), manifest("org.test.dev", "write", &[]).to_string()).unwrap();
     write_module(&[("shape.rectangle", json!({"x": 0, "y": 0, "width": 5, "height": 5}))]);
     let mut s = Session::new();
     // The folder or the manifest file itself.
     let out = ex(&mut s, "plugin.import", json!({"path": dir.0.to_string_lossy()}));
     assert_eq!(out["id"], "org.test.dev");
     assert_eq!(out["replaced"], false);
-    let manifest_path = dir.0.join("most-interface-plugin.json").to_string_lossy().into_owned();
+    let manifest_path = dir.0.join("acbrn-interface-plugin.json").to_string_lossy().into_owned();
     assert_eq!(ex(&mut s, "plugin.import", json!({"path": manifest_path}))["replaced"], true);
     ex(&mut s, "plugin.run", json!({"id": "org.test.dev"}));
     assert_eq!(layer_count(&s), 1);
@@ -536,7 +536,7 @@ fn a_run_that_fails_afterwards_leaves_no_dialog_behind() {
 #[test]
 fn file_commands_stay_closed_to_plugins() {
     let mut s = Session::new();
-    let calls = [("file.saveAs", json!({"path": "/tmp/x.mostinterface"}))];
+    let calls = [("file.saveAs", json!({"path": "/tmp/x.acbrninterface"}))];
     install(&mut s, manifest("org.test.files", "read", &[]), &script(&calls, OnRefusal::Report, ""));
     let out = ex(&mut s, "plugin.run", json!({"id": "org.test.files"}));
     assert!(out["output"].as_str().unwrap_or_default().contains("isn't available to plugins"), "{out}");

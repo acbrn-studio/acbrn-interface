@@ -1,11 +1,11 @@
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 # .deb and .rpm packages (nfpm: https://nfpm.goreleaser.com). Run by package.sh, which stages
 # the file tree, substitutes its path for ${STAGE} (nfpm doesn't expand env vars in `src`),
 # drops the lines marked `#cli` when the workspace has no apps/figcraft-cli, and exports VERSION,
-# NFPM_ARCH and MOST_INTERFACE_MAINTAINER.
+# NFPM_ARCH and ACBRN_INTERFACE_MAINTAINER.
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
-name: most-interface
+name: acbrn-interface
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -14,8 +14,8 @@ version_schema: semver
 release: 1
 section: graphics
 priority: optional
-maintainer: ${MOST_INTERFACE_MAINTAINER}
-vendor: Grupo MOST
+maintainer: ${ACBRN_INTERFACE_MAINTAINER}
+vendor: A.CBRN! Creative Studio
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native interface design and prototyping tool.
@@ -70,11 +70,11 @@ overrides:
       - xdg-desktop-portal
 
 contents:
-  - src: ${STAGE}/usr/bin/most-interface
-    dst: /usr/bin/most-interface
+  - src: ${STAGE}/usr/bin/acbrn-interface
+    dst: /usr/bin/acbrn-interface
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/bin/most-interface-cli #cli
-    dst: /usr/bin/most-interface-cli #cli
+  - src: ${STAGE}/usr/bin/acbrn-interface-cli #cli
+    dst: /usr/bin/acbrn-interface-cli #cli
     file_info: { mode: 0755 } #cli
   - src: ${STAGE}/usr/share/
     dst: /usr/share/

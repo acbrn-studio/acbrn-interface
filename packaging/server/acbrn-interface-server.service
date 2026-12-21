@@ -1,19 +1,19 @@
-# systemd unit for most-interface-server; setup in docs/server.md ("Deploy on a Linux server").
-# Install: sudo cp most-interface-server.service /etc/systemd/system/ && sudo systemctl daemon-reload
-#          sudo systemctl enable --now most-interface-server
-# Logs:    journalctl -u most-interface-server
+# systemd unit for acbrn-interface-server; setup in docs/server.md ("Deploy on a Linux server").
+# Install: sudo cp acbrn-interface-server.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#          sudo systemctl enable --now acbrn-interface-server
+# Logs:    journalctl -u acbrn-interface-server
 
 [Unit]
-Description=Most Interface collaboration server
-Documentation=https://github.com/mapachstudio/most-interface/blob/main/docs/server.md
+Description=A.CBRN! Interface collaboration server
+Documentation=https://github.com/acbrn-studio/acbrn-interface/blob/main/docs/server.md
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
-User=most-interface
-Group=most-interface
-ExecStart=/usr/local/bin/most-interface-server --config /etc/most-interface-server/server.toml
+User=acbrn-interface
+Group=acbrn-interface
+ExecStart=/usr/local/bin/acbrn-interface-server --config /etc/acbrn-interface-server/server.toml
 # SIGTERM (systemctl stop/restart) stops it gracefully: open files are saved and compacted, and
 # apps are told the server is restarting (they reconnect when it is back).
 KillSignal=SIGTERM
@@ -35,7 +35,7 @@ IPAddressDeny=any
 # Hardening: the only writable place is the data directory.
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=/var/lib/most-interface-server
+ReadWritePaths=/var/lib/acbrn-interface-server
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=yes

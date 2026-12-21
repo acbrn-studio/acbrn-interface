@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Build, sign and package Most Interface for Windows.
+  Build, sign and package A.CBRN! Interface for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    most-interface-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
-    most-interface-<version>-windows-<arch>-portable.zip   most-interface.exe (+ most-interface-cli.exe) and the licences
+    acbrn-interface-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
+    acbrn-interface-<version>-windows-<arch>-portable.zip   acbrn-interface.exe (+ acbrn-interface-cli.exe) and the licences
 
   figcraft-cli.exe is built and shipped once apps/figcraft-cli exists in the workspace.
 
@@ -36,7 +36,7 @@ function Invoke-Native([string] $What, [scriptblock] $Block) {
 }
 
 # The version lives in one place: [workspace.package] version in the root Cargo.toml.
-$Version = $env:MOST_INTERFACE_VERSION
+$Version = $env:ACBRN_INTERFACE_VERSION
 if (-not $Version) {
   $inPkg = $false
   foreach ($line in Get-Content (Join-Path $Root 'Cargo.toml')) {
@@ -53,14 +53,14 @@ $Dist = if ($env:DIST) { $env:DIST } else { Join-Path $Root 'dist\release' }
 $TargetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $Root 'target' }
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
-if (-not $env:MOST_INTERFACE_BUILD_SHA) { $env:MOST_INTERFACE_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
-if (-not $env:MOST_INTERFACE_BUILD_DATE) { $env:MOST_INTERFACE_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
+if (-not $env:ACBRN_INTERFACE_BUILD_SHA) { $env:ACBRN_INTERFACE_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
+if (-not $env:ACBRN_INTERFACE_BUILD_DATE) { $env:ACBRN_INTERFACE_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 
 # The headless CLI ships next to the app once apps/figcraft-cli exists.
-$HasCli = Test-Path (Join-Path $Root 'apps\most-interface-cli\Cargo.toml')
-$Bins = @('most-interface'); if ($HasCli) { $Bins += 'most-interface-cli' }
+$HasCli = Test-Path (Join-Path $Root 'apps\acbrn-interface-cli\Cargo.toml')
+$Bins = @('acbrn-interface'); if ($HasCli) { $Bins += 'acbrn-interface-cli' }
 
-Write-Output "Most Interface $Version for Windows $Arch ($Target): $($Bins -join ', ')"
+Write-Output "A.CBRN! Interface $Version for Windows $Arch ($Target): $($Bins -join ', ')"
 
 if (-not $SkipBuild) {
   # Static CRT: no VC++ redistributable needed. Scoped to the target so host build scripts and
@@ -83,7 +83,7 @@ function Get-PeHeader([string] $Path) {
   return @{ Machine = [BitConverter]::ToUInt16($bytes, $pe + 4); Subsystem = [BitConverter]::ToUInt16($bytes, $pe + 0x5C) }
 }
 $Machine = switch ($Arch) { 'x64' { 0x8664 } 'x86' { 0x14C } 'arm64' { 0xAA64 } }
-$checks = @(, @('most-interface.exe', 2)); if ($HasCli) { $checks += , @('most-interface-cli.exe', 3) }
+$checks = @(, @('acbrn-interface.exe', 2)); if ($HasCli) { $checks += , @('acbrn-interface-cli.exe', 3) }
 foreach ($check in $checks) {
   $h = Get-PeHeader (Join-Path $Bin $check[0])
   if ($h.Machine -ne $Machine) { throw "$($check[0]) is for machine 0x$('{0:X}' -f $h.Machine), expected 0x$('{0:X}' -f $Machine) ($Arch)" }
@@ -115,7 +115,7 @@ if ($env:CRAFT_FONTS_DIR) {
 # ---- end font notices for the MSI --------------------------------------------------------------
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows Most Interface rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows A.CBRN! Interface rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -150,15 +150,15 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.grupomostmexico.mostinterface.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.acbrn.interface.png') $Banner $Dialog
 
-$Msi = Join-Path $Dist "most-interface-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "acbrn-interface-$Version-windows-$Arch.msi"
 & (Join-Path $PSScriptRoot 'check-icons.ps1')
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'most-interface.wxs') -arch $Arch `
+  wix build (Join-Path $PSScriptRoot 'acbrn-interface.wxs') -arch $Arch `
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
-    -culture en-US -loc (Join-Path $PSScriptRoot 'most-interface.en-us.wxl') `
-    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\most-interface.ico')" `
+    -culture en-US -loc (Join-Path $PSScriptRoot 'acbrn-interface.en-us.wxl') `
+    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\acbrn-interface.ico')" `
     -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" -d "HasCli=$([int]$HasCli)" `
     -d "DocsDir=$Docs" -d "HasCraftFontLicences=$HasCraftFontLicences" `
     -o $Msi
@@ -173,7 +173,7 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\most-interface-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\acbrn-interface-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe') $Portable
@@ -189,20 +189,20 @@ if ($env:CRAFT_FONTS_DIR) {
     if (Test-Path $lic) { Copy-Item $lic (Join-Path $Portable "OFL-$($_.Name).txt") }
   }
 }
-# A `portable` file next to most-interface.exe keeps its settings, recovery copies and plugins in
-# config\ beside it instead of %APPDATA%\Most Interface (#1320). The first start copies the
-# preferences an installed Most Interface kept there, if any.
+# A `portable` file next to acbrn-interface.exe keeps its settings, recovery copies and plugins in
+# config\ beside it instead of %APPDATA%\A.CBRN! Interface (#1320). The first start copies the
+# preferences an installed A.CBRN! Interface kept there, if any.
 New-Item -ItemType File -Force -Path (Join-Path $Portable 'portable') | Out-Null
-$Zip = Join-Path $Dist "most-interface-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "acbrn-interface-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
 
 # Smoke-test the CLI when this machine can run it. An ARM64 build made on an x64 runner can't run
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
-$Smoke = if ($HasCli) { 'most-interface-cli.exe' } else { 'most-interface.exe' }
+$Smoke = if ($HasCli) { 'acbrn-interface-cli.exe' } else { 'acbrn-interface.exe' }
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  # most-interface.exe is a GUI-subsystem exe: pipe it so PowerShell waits and shows its --version output.
+  # acbrn-interface.exe is a GUI-subsystem exe: pipe it so PowerShell waits and shows its --version output.
   Invoke-Native "$Smoke --version" { & (Join-Path $Stage $Smoke) --version | Out-Host }
 } else {
   Write-Output "skipping $Smoke --version: an $Arch build doesn't run on this $HostArch machine"

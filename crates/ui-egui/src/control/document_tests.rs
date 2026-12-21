@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! A control request naming its `document` acts on that file, and the tab in front stays in front.
 
 use figcraft_engine::Session;
@@ -37,8 +37,8 @@ fn a_call_naming_the_back_file_edits_it_and_leaves_the_front_one_alone() {
     assert_eq!(listed[0]["id"], json!(back));
     assert!(handle(&mut app, "ui.render", json!({"document": back})).is_ok());
     // An open file's path names it too.
-    app.session.docs[0].path = Some("/work/back.mostinterface".into());
-    let doc = handle(&mut app, "document.inspect", json!({"depth": 0, "document": "/work/back.mostinterface"})).unwrap();
+    app.session.docs[0].path = Some("/work/back.acbrninterface".into());
+    let doc = handle(&mut app, "document.inspect", json!({"depth": 0, "document": "/work/back.acbrninterface"})).unwrap();
     assert_eq!(doc["id"], json!(back));
     assert_eq!(app.session.active, 1);
 }

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Dialogs: About, Preferences, keyboard shortcuts, find & replace, rename layers, variables,
 //! export.
 
@@ -42,7 +42,7 @@ pub mod variables_panel;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Where a report goes.
-const ISSUES: &str = "https://github.com/mapachstudio/most-interface/issues";
+const ISSUES: &str = "https://github.com/acbrn-studio/acbrn-interface/issues";
 
 /// What the desktop app says when its window couldn't open with `error` (no frame was drawn: the
 /// language is the one [`i18n::set`] picked from the preferences). `backend_set`: `WGPU_BACKEND`
@@ -51,11 +51,11 @@ const ISSUES: &str = "https://github.com/mapachstudio/most-interface/issues";
 pub fn window_failed(error: &str, backend_set: bool, tried: Option<&str>) -> String {
     let hint = if let Some(apis) = tried {
         trf(
-            "Most Interface tried {apis}, then again with lower requirements on the power-saving GPU. Updating the graphics driver often helps.",
+            "A.CBRN! Interface tried {apis}, then again with lower requirements on the power-saving GPU. Updating the graphics driver often helps.",
             &[("apis", &apis)],
         )
     } else if backend_set {
-        tr("WGPU_BACKEND is set and names the graphics API to use; unsetting it lets Most Interface choose.").to_string()
+        tr("WGPU_BACKEND is set and names the graphics API to use; unsetting it lets A.CBRN! Interface choose.").to_string()
     } else if cfg!(windows) {
         // Direct3D 12 and OpenGL are both offered, but wgpu keeps the Direct3D 12 adapter it picked
         // even when its device then fails, so naming OpenGL alone can still help.
@@ -63,8 +63,8 @@ pub fn window_failed(error: &str, backend_set: bool, tried: Option<&str>) -> Str
             "{}
 
 set WGPU_BACKEND=gl
-most-interface.exe",
-            tr("Updating the graphics driver often helps. To use OpenGL only, start Most Interface from a Command Prompt with:")
+acbrn-interface.exe",
+            tr("Updating the graphics driver often helps. To use OpenGL only, start A.CBRN! Interface from a Command Prompt with:")
         )
     } else {
         tr("Updating the graphics driver often helps. WGPU_BACKEND (vulkan, gl, metal) names another graphics API to try.").to_string()
@@ -75,7 +75,7 @@ most-interface.exe",
 {hint}
 
 {}",
-        trf("Most Interface couldn't open its window: {error}", &[("error", &error)]),
+        trf("A.CBRN! Interface couldn't open its window: {error}", &[("error", &error)]),
         trf("If it keeps happening, please report it at {link} with this message.", &[("link", &ISSUES)])
     )
 }
@@ -158,7 +158,7 @@ fn about_body(ui: &mut egui::Ui, t: &Tokens) {
     ui.add_space(8.0);
     ui.label(
         RichText::new(tr(
-            "Most Interface, de Grupo MOST. Basado en FigCraft, del equipo ArtCraft y su comunidad, bajo Apache-2.0. Grupo MOST no está asociado con el equipo ArtCraft, que no patrocina ni avala este producto.",
+            "A.CBRN! Interface, de A.CBRN! Creative Studio. Basado en FigCraft, del equipo ArtCraft y su comunidad, bajo Apache-2.0. A.CBRN! Creative Studio no está asociado con el equipo ArtCraft, que no patrocina ni avala este producto.",
         ))
         .color(t.text_secondary)
         .font(regular(11.0)),
@@ -216,7 +216,7 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
     let t = Tokens::get(ctx);
     if app.ui.about {
         let mut open = true;
-        window(tr("About Most Interface"), ctx).open(&mut open).show(ctx, |ui| {
+        window(tr("About A.CBRN! Interface"), ctx).open(&mut open).show(ctx, |ui| {
             ui.set_width(ABOUT_WIDTH);
             tab_strip(ui, &t, &AboutTab::ALL, AboutTab::label, &mut app.ui.about_tab);
             ui.add_space(12.0);
@@ -264,7 +264,7 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
             }
             // Where the app registers itself as the opener of invite links (Windows).
             if let Some(on) = app.session.invite_links_on() {
-                if crate::widgets::checkbox(ui, on, tr("Open invite links in Most Interface")) {
+                if crate::widgets::checkbox(ui, on, tr("Open invite links in A.CBRN! Interface")) {
                     app.run("collab.registerLinks", json!({"on": !on}));
                 }
                 crate::widgets::label(
@@ -288,7 +288,7 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
                     app.run("pref.publishServer", json!({"url": url}));
                 }
                 let usual = prefs.publish_server == figcraft_engine::live::DEFAULT_SERVER;
-                if crate::widgets::button(ui, tr("Reset"), false, !usual).on_hover_text(tr("Back to the Most Interface server")).clicked() {
+                if crate::widgets::button(ui, tr("Reset"), false, !usual).on_hover_text(tr("Back to the A.CBRN! Interface server")).clicked() {
                     app.run("pref.publishServer", json!({}));
                 }
             });

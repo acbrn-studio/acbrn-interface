@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-# Repackage a Most Interface Linux tarball as a single-file Flatpak bundle:
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Repackage a A.CBRN! Interface Linux tarball as a single-file Flatpak bundle:
 #
-#   $DIST/most-interface-<version>-linux-<arch>.flatpak
+#   $DIST/acbrn-interface-<version>-linux-<arch>.flatpak
 #
 # Usage: packaging/linux/flatpak-bundle.sh [--no-test] [TARBALL]
 #
-# TARBALL defaults to $DIST/most-interface-<version>-linux-<arch>.tar.gz from package.sh. The bundle
+# TARBALL defaults to $DIST/acbrn-interface-<version>-linux-<arch>.tar.gz from package.sh. The bundle
 # is built for the host architecture (x86_64 or aarch64), which must match the tarball's.
 # Needs flatpak, flatpak-builder and the SVG pixbuf loader (librsvg2-common) for the host's
 # `appstreamcli compose`; the freedesktop runtime and SDK named in the manifest are
 # installed per-user from Flathub. Unless --no-test, the bundle is then installed per-user and
-# `most-interface-cli --version` (or `most-interface --version` without the CLI) is run inside the sandbox
+# `acbrn-interface-cli --version` (or `acbrn-interface --version` without the CLI) is run inside the sandbox
 # as a smoke test.
-# Manifest: packaging/linux/flatpak/com.grupomostmexico.mostinterface.bundle.yml.
+# Manifest: packaging/linux/flatpak/com.acbrn.interface.bundle.yml.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=com.grupomostmexico.mostinterface
+APP_ID=com.acbrn.interface
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
 
 TEST=1
@@ -40,20 +40,20 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-BASENAME="most-interface-$VERSION-linux-$ARCH"
+BASENAME="acbrn-interface-$VERSION-linux-$ARCH"
 TARBALL="${TARBALL:-$DIST/$BASENAME.tar.gz}"
 [[ -f "$TARBALL" ]] || { echo "error: $TARBALL not found (run packaging/linux/package.sh --formats tar first)" >&2; exit 1; }
 for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> Most Interface $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> A.CBRN! Interface $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"
 mkdir -p "$WORK/stage"
 tar -xzf "$TARBALL" -C "$WORK/stage" --strip-components=1
-[[ -x "$WORK/stage/bin/most-interface" ]] || { echo "error: $TARBALL has no bin/most-interface" >&2; exit 1; }
+[[ -x "$WORK/stage/bin/acbrn-interface" ]] || { echo "error: $TARBALL has no bin/acbrn-interface" >&2; exit 1; }
 cp "$HERE/flatpak/$APP_ID.bundle.yml" "$WORK/$APP_ID.yml"
 
 flatpak remote-add --user --if-not-exists flathub "$FLATHUB"
@@ -75,7 +75,7 @@ fi
 if [[ "$TEST" = 1 ]]; then
   flatpak install --user -y --noninteractive --reinstall "$OUT"
   flatpak info --user "$APP_ID"
-  if [[ -x "$WORK/stage/bin/most-interface-cli" ]]; then smoke=most-interface-cli; else smoke=most-interface; fi
+  if [[ -x "$WORK/stage/bin/acbrn-interface-cli" ]]; then smoke=acbrn-interface-cli; else smoke=acbrn-interface; fi
   flatpak run --command="$smoke" "$APP_ID" --version
   flatpak run --command=sh "$APP_ID" -c 'ls /app/share/applications /app/share/metainfo /app/share/mime/packages /app/share/icons/hicolor/256x256/apps'
 fi

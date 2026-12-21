@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Paint behaviour, written from the public documentation of the design tools Most Interface follows:
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! Paint behaviour, written from the public documentation of the design tools A.CBRN! Interface follows:
 //! fill stacking and opacity, paint and layer blend modes (pass-through and isolating groups),
 //! the four gradient kinds and their handles, image scale modes, rotation and adjustments, the
 //! colour models and the document colour profile. Each case says in one line why it expects what

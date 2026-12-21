@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 # Build, sign and (optionally) notarize the macOS release artifacts:
 #
-#   $DIST/most-interface-<version>-macos-<arch>.dmg          Most Interface.app on a drag-to-Applications DMG
+#   $DIST/acbrn-interface-<version>-macos-<arch>.dmg          A.CBRN! Interface.app on a drag-to-Applications DMG
 #   $DIST/figcraft-cli-<version>-macos-<arch>.zip      the headless CLI (when apps/figcraft-cli exists)
 #
 # Usage: packaging/macos/package.sh [--arch universal|aarch64|x86_64] [--skip-build]
@@ -40,9 +40,9 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 SHORT_VERSION="${VERSION%%-*}"
 WORK="$CARGO_TARGET_DIR/macos-package"
-APP="$WORK/Most Interface.app"
-DMG="$DIST/most-interface-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$DIST/most-interface-cli-$VERSION-macos-$ARCH.zip"
+APP="$WORK/A.CBRN! Interface.app"
+DMG="$DIST/acbrn-interface-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$DIST/acbrn-interface-cli-$VERSION-macos-$ARCH.zip"
 
 NOTARIZE=0
 if [[ "$IDENTITY" = "-" ]]; then
@@ -53,7 +53,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> Most Interface $VERSION for macOS ($ARCH; ${BINS[*]}), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> A.CBRN! Interface $VERSION for macOS ($ARCH; ${BINS[*]}), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -99,23 +99,23 @@ notarize() {
 }
 
 # ---- icon --------------------------------------------------------------------------------------
-# The .icns is generated here from the committed PNGs (assets/app-icon/most-interface-<size>.png, made by
+# The .icns is generated here from the committed PNGs (assets/app-icon/acbrn-interface-<size>.png, made by
 # `cargo xtask icon`); it is never committed.
 ICONS="$ROOT/assets/app-icon"
-ICONSET="$WORK/Most Interface.iconset"
+ICONSET="$WORK/A.CBRN! Interface.iconset"
 mkdir -p "$ICONSET"
 for s in 16 32 128 256 512; do
-  cp "$ICONS/most-interface-$s.png" "$ICONSET/icon_${s}x${s}.png"
-  cp "$ICONS/most-interface-$((s * 2)).png" "$ICONSET/icon_${s}x${s}@2x.png"
+  cp "$ICONS/acbrn-interface-$s.png" "$ICONSET/icon_${s}x${s}.png"
+  cp "$ICONS/acbrn-interface-$((s * 2)).png" "$ICONSET/icon_${s}x${s}@2x.png"
 done
-iconutil -c icns -o "$WORK/Most Interface.icns" "$ICONSET"
+iconutil -c icns -o "$WORK/A.CBRN! Interface.icns" "$ICONSET"
 
-# ---- Most Interface.app ------------------------------------------------------------------------------
+# ---- A.CBRN! Interface.app ------------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/most-interface" "$APP/Contents/MacOS/Most Interface"
-cp "$WORK/Most Interface.icns" "$APP/Contents/Resources/Most Interface.icns"
+cp "$WORK/bin/acbrn-interface" "$APP/Contents/MacOS/A.CBRN! Interface"
+cp "$WORK/A.CBRN! Interface.icns" "$APP/Contents/Resources/A.CBRN! Interface.icns"
 # Apache-2.0 §4: con cada distribucion van una copia de la LICENCIA y los
 # avisos del NOTICE. Antes solo se copiaba el NOTICE.
 copy_docs "$APP/Contents/Resources"
@@ -125,20 +125,20 @@ if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
   copy_font_licences "$APP/Contents/Resources/Licenses"
 fi
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
-  -e "s/@BUILD_SHA@/${MOST_INTERFACE_BUILD_SHA:-unknown}/g" \
+  -e "s/@BUILD_SHA@/${ACBRN_INTERFACE_BUILD_SHA:-unknown}/g" \
   "$HERE/Info.plist.in" >"$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
 # Today the only nested code is the main executable; frameworks/helpers would be signed here too.
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/Most Interface"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/A.CBRN! Interface"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ "$NOTARIZE" = 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/Most Interface-notarize.zip"
-  notarize "$WORK/Most Interface-notarize.zip"
+  ditto -c -k --keepParent "$APP" "$WORK/A.CBRN! Interface-notarize.zip"
+  notarize "$WORK/A.CBRN! Interface-notarize.zip"
   retry xcrun stapler staple "$APP"
   retry xcrun stapler validate "$APP"
   spctl --assess --type execute -vvv "$APP"
@@ -148,12 +148,12 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/Most Interface.app"
+ditto "$APP" "$STAGE/A.CBRN! Interface.app"
 ln -s /Applications "$STAGE/Applications"
 rm -f "$DMG" "$WORK/raw.dmg"
 # makehybrid + convert builds the image without attaching a device, unlike `create -srcfolder`,
 # which is flaky on CI runners ("Resource busy") and hangs in sandboxed sessions.
-hdiutil makehybrid -hfs -hfs-volume-name "Most Interface" -hfs-openfolder "$STAGE" -o "$WORK/raw.dmg" "$STAGE"
+hdiutil makehybrid -hfs -hfs-volume-name "A.CBRN! Interface" -hfs-openfolder "$STAGE" -o "$WORK/raw.dmg" "$STAGE"
 hdiutil convert "$WORK/raw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG"
 rm -f "$WORK/raw.dmg"
 sign "$DMG"
@@ -168,25 +168,25 @@ fi
 # ---- CLI ---------------------------------------------------------------------------------------
 if [[ "$HAS_CLI" = 1 ]]; then
   echo "==> building $CLI_ZIP"
-  CLI_DIR="$WORK/most-interface-cli-$VERSION-macos-$ARCH"
+  CLI_DIR="$WORK/acbrn-interface-cli-$VERSION-macos-$ARCH"
   mkdir -p "$CLI_DIR"
-  cp "$WORK/bin/most-interface-cli" "$CLI_DIR/"
+  cp "$WORK/bin/acbrn-interface-cli" "$CLI_DIR/"
   copy_docs "$CLI_DIR"
   # Same Developer ID and hardened runtime as the app, with an explicit reverse-DNS identifier
   # (codesign would otherwise use the bare file name).
-  sign --options runtime --identifier com.grupomostmexico.mostinterface-cli "$CLI_DIR/most-interface-cli"
-  codesign --verify --strict --verbose=2 "$CLI_DIR/most-interface-cli"
+  sign --options runtime --identifier com.acbrn.interface-cli "$CLI_DIR/acbrn-interface-cli"
+  codesign --verify --strict --verbose=2 "$CLI_DIR/acbrn-interface-cli"
   rm -f "$CLI_ZIP"
   ditto -c -k --keepParent "$CLI_DIR" "$CLI_ZIP"
   # notarytool accepts a zip of the bare binary. A bare Mach-O can't carry a stapled ticket, so
   # Gatekeeper looks the notarization up online when a quarantined copy first runs.
   if [[ "$NOTARIZE" = 1 ]]; then notarize "$CLI_ZIP"; fi
-  "$WORK/bin/most-interface-cli" --version
+  "$WORK/bin/acbrn-interface-cli" --version
 else
   warn "apps/figcraft-cli is not in this workspace: no CLI zip"
   rm -f "$CLI_ZIP"
 fi
 
-"$WORK/bin/most-interface" --version
+"$WORK/bin/acbrn-interface" --version
 echo "==> done (check the artifacts as shipped with packaging/macos/verify.sh --arch $ARCH)"
-ls -lh "$DIST"/most-interface*-"$VERSION"-macos-"$ARCH".*
+ls -lh "$DIST"/acbrn-interface*-"$VERSION"-macos-"$ARCH".*

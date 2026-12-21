@@ -1,13 +1,13 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! macOS open-documents and quit Apple events (#289).
 //!
-//! Finder double-clicks, Open With, drops on the Dock icon and `open -a Most Interface file.mostinterface`
+//! Finder double-clicks, Open With, drops on the Dock icon and `open -a A.CBRN! Interface file.acbrninterface`
 //! don't pass paths on the command line: LaunchServices sends the running (or just-launched) app a
 //! `kAEOpenDocuments` ('odoc') Apple event. winit 0.30 doesn't handle it and owns the
-//! `NSApplicationDelegate`, so AppKit answered "Most Interface cannot open files in the Most Interface Document
+//! `NSApplicationDelegate`, so AppKit answered "A.CBRN! Interface cannot open files in the A.CBRN! Interface Document
 //! format". Handling it ourselves needs Objective-C class declarations, i.e. `unsafe`, which this
 //! workspace forbids. The `fmv-macos-events` crate (also used by GridCraft, EffectCraft and
-//! Most Image) wraps exactly that, an `NSAppleEventManager` handler registered before Finder's
+//! A.CBRN! Image) wraps exactly that, an `NSAppleEventManager` handler registered before Finder's
 //! launch event that leaves winit's delegate alone, behind a safe main-thread API.
 
 use std::path::PathBuf;

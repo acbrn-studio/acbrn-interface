@@ -1,13 +1,13 @@
 {
-  "id": "most-interface",
-  "name": "Most Interface",
+  "id": "acbrn-interface",
+  "name": "A.CBRN! Interface",
   "upgradeCode": "7F8B9827-D065-41B7-A514-2A454B21F484",
   "sources": [
-    "most-interface.wxs"
+    "acbrn-interface.wxs"
   ],
-  "icon": "assets/app-icon/most-interface.ico",
+  "icon": "assets/app-icon/acbrn-interface.ico",
   "localization": [
-    "most-interface.en-us.wxl"
+    "acbrn-interface.en-us.wxl"
   ],
   "extensions": [
     "UI",
@@ -15,8 +15,8 @@
   ],
   "payloads": [
     "NOTICE",
-    "most-interface-cli.exe",
-    "most-interface.exe"
+    "acbrn-interface-cli.exe",
+    "acbrn-interface.exe"
   ],
   "registry": [
     [
@@ -63,61 +63,61 @@
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe",
+      "Software\\Classes\\Applications\\acbrn-interface.exe",
       "FriendlyAppName",
-      "Most Interface"
+      "A.CBRN! Interface"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\shell\\open\\command",
       "",
       "\"[#FigcraftExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
-      ".mostinterface",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
+      ".acbrninterface",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
       ".svg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
       ".png",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
       ".jpg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
       ".jpeg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-interface.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-interface.exe\\SupportedTypes",
       ".sketch",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\most-interface.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\acbrn-interface.exe",
       "",
       "[#FigcraftExe]"
     ],
     [
       "-1",
-      "Software\\Most Interface",
+      "Software\\A.CBRN! Interface",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

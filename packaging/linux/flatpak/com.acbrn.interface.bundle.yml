@@ -1,8 +1,8 @@
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 # Flatpak manifest for the single-file bundle attached to every GitHub release
-# (most-interface-<version>-linux-<arch>.flatpak). Build it with packaging/linux/flatpak-bundle.sh.
+# (acbrn-interface-<version>-linux-<arch>.flatpak). Build it with packaging/linux/flatpak-bundle.sh.
 #
-# It repackages the release's own Linux tarball (most-interface-<version>-linux-<arch>.tar.gz,
+# It repackages the release's own Linux tarball (acbrn-interface-<version>-linux-<arch>.tar.gz,
 # built on Ubuntu 22.04 by package.sh) instead of compiling Rust inside flatpak-builder: no
 # network and no vendored crate sources during the build, a few seconds instead of 20+ minutes,
 # and byte-for-byte the same binaries as the AppImage/deb/rpm. The script unpacks the tarball
@@ -10,15 +10,15 @@
 # Wayland, xkbcommon and Vulkan at runtime; the freedesktop runtime has all of them, and the
 # GPU driver comes from its org.freedesktop.Platform.GL extension.
 #
-# com.grupomostmexico.mostinterface.yml (same directory) is the from-source manifest for Flathub. Keep
+# com.acbrn.interface.yml (same directory) is the from-source manifest for Flathub. Keep
 # runtime-version and finish-args identical in both (packaging-lint checks this).
-id: com.grupomostmexico.mostinterface
+id: com.acbrn.interface
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
-command: most-interface
+command: acbrn-interface
 finish-args:
-  - --filesystem=xdg-data/GrupoMOST/versions:ro
+  - --filesystem=xdg-data/ACBRN/versions:ro
   # Display: Wayland first; X11 only when no Wayland compositor is running.
   - --socket=wayland
   - --socket=fallback-x11
@@ -36,18 +36,18 @@ finish-args:
   # 127.0.0.1 in the sandbox. Home/host filesystem access is not granted.
   - --share=network
 modules:
-  - name: most-interface
+  - name: acbrn-interface
     buildsystem: simple
     build-commands:
-      - install -Dm755 bin/most-interface /app/bin/most-interface
+      - install -Dm755 bin/acbrn-interface /app/bin/acbrn-interface
       # The headless CLI, in tarballs built with apps/figcraft-cli.
-      - if [ -x bin/most-interface-cli ]; then install -Dm755 bin/most-interface-cli /app/bin/most-interface-cli; fi
-      - install -Dm644 share/applications/com.grupomostmexico.mostinterface.desktop /app/share/applications/com.grupomostmexico.mostinterface.desktop
-      # .mostinterface; the runtime's shared-mime-info already knows SVG, PNG and JPEG.
-      - install -Dm644 share/mime/packages/com.grupomostmexico.mostinterface.xml /app/share/mime/packages/com.grupomostmexico.mostinterface.xml
+      - if [ -x bin/acbrn-interface-cli ]; then install -Dm755 bin/acbrn-interface-cli /app/bin/acbrn-interface-cli; fi
+      - install -Dm644 share/applications/com.acbrn.interface.desktop /app/share/applications/com.acbrn.interface.desktop
+      # .acbrninterface; the runtime's shared-mime-info already knows SVG, PNG and JPEG.
+      - install -Dm644 share/mime/packages/com.acbrn.interface.xml /app/share/mime/packages/com.acbrn.interface.xml
       # Already has the release's version and date substituted by package.sh.
-      - install -Dm644 share/metainfo/com.grupomostmexico.mostinterface.metainfo.xml /app/share/metainfo/com.grupomostmexico.mostinterface.metainfo.xml
-      - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/most-interface /app/share/doc/
+      - install -Dm644 share/metainfo/com.acbrn.interface.metainfo.xml /app/share/metainfo/com.acbrn.interface.metainfo.xml
+      - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/acbrn-interface /app/share/doc/
     sources:
       - type: dir
         path: stage

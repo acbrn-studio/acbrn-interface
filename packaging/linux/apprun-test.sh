@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 # Smoke test for packaging/linux/AppRun: the AppImage's desktop integration writes
 # and refreshes the host .desktop entry and icons, is idempotent, honours the opt-out
-# and an unwritable HOME, and always launches the app; `cli` runs most-interface-cli instead.
+# and an unwritable HOME, and always launches the app; `cli` runs acbrn-interface-cli instead.
 #
 # Runs in seconds with no build (CI: .github/workflows/packaging-lint.yml).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-APP_ID=com.grupomostmexico.mostinterface
+APP_ID=com.acbrn.interface
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # Fake AppDir with the real AppRun, .desktop template, icons, and a stub binary.
-APPDIR="$TMP/Most Interface.AppDir"
+APPDIR="$TMP/A.CBRN! Interface.AppDir"
 mkdir -p "$APPDIR/usr/bin"
 install -Dm755 "$HERE/AppRun" "$APPDIR/AppRun"
 install -Dm644 "$HERE/$APP_ID.desktop" "$APPDIR/usr/share/applications/$APP_ID.desktop"
 mkdir -p "$APPDIR/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$APPDIR/usr/share/icons/"
-printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/most-interface"
-chmod +x "$APPDIR/usr/bin/most-interface"
+printf '#!/bin/sh\necho "stub: $*"\n' >"$APPDIR/usr/bin/acbrn-interface"
+chmod +x "$APPDIR/usr/bin/acbrn-interface"
 
-APPIMAGE="$TMP/most-interface test.AppImage" # spaces on purpose: Exec must stay quoted
+APPIMAGE="$TMP/acbrn-interface test.AppImage" # spaces on purpose: Exec must stay quoted
 : >"$APPIMAGE"
 export APPIMAGE
 export HOME="$TMP/home"
@@ -74,7 +74,7 @@ grep -Fxq "Exec=\"$(readlink -f "$APPIMAGE")\" %U" "$DESKTOP" || fail "Exec not 
 
 # 6. Opt-out installs nothing.
 rm -rf "$XDG_DATA_HOME"
-MOST_INTERFACE_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
+ACBRN_INTERFACE_NO_DESKTOP_INTEGRATION=1 "$APPDIR/AppRun" >/dev/null || fail "opt-out launch exited non-zero"
 [[ ! -e "$XDG_DATA_HOME" ]] || fail "opt-out still integrated"
 
 # 7. An unwritable data dir never blocks the launch.
@@ -96,19 +96,19 @@ out="$(APPIMAGE="$odd" "$APPDIR/AppRun" x)" || fail "launch with an odd path exi
 [[ "$out" = "stub: x" ]] || fail "odd path: $out"
 [[ ! -e "$XDG_DATA_HOME" ]] || fail "integrated an AppImage path that needs escaping"
 
-# 10. `cli <args>` runs most-interface-cli with the remaining arguments and integrates nothing.
+# 10. `cli <args>` runs acbrn-interface-cli with the remaining arguments and integrates nothing.
 rm -rf "$XDG_DATA_HOME"
-out="$("$APPDIR/AppRun" cli mcp --attach 7979 2>&1)" && fail "cli ran without most-interface-cli in the AppDir"
-[[ "$out" = "most-interface: this AppImage was built without most-interface-cli" ]] || fail "missing cli: $out"
-printf '#!/bin/sh\necho "cli stub: $*"\n' >"$APPDIR/usr/bin/most-interface-cli"
-chmod +x "$APPDIR/usr/bin/most-interface-cli"
+out="$("$APPDIR/AppRun" cli mcp --attach 7979 2>&1)" && fail "cli ran without acbrn-interface-cli in the AppDir"
+[[ "$out" = "acbrn-interface: this AppImage was built without acbrn-interface-cli" ]] || fail "missing cli: $out"
+printf '#!/bin/sh\necho "cli stub: $*"\n' >"$APPDIR/usr/bin/acbrn-interface-cli"
+chmod +x "$APPDIR/usr/bin/acbrn-interface-cli"
 out="$("$APPDIR/AppRun" cli mcp --attach 7979)" || fail "cli launch exited non-zero"
 [[ "$out" = "cli stub: mcp --attach 7979" ]] || fail "cli arguments not forwarded: $out"
 out="$("$APPDIR/AppRun" cli)" || fail "bare cli launch exited non-zero"
 [[ "$out" = "cli stub: " ]] || fail "bare cli output: $out"
 [[ ! -e "$XDG_DATA_HOME" ]] || fail "cli launch integrated the desktop"
 # Only the first argument selects the CLI.
-out="$("$APPDIR/AppRun" file.mostinterface cli)" || fail "app launch with a later cli argument exited non-zero"
-[[ "$out" = "stub: file.mostinterface cli" ]] || fail "later cli argument hijacked the launch: $out"
+out="$("$APPDIR/AppRun" file.acbrninterface cli)" || fail "app launch with a later cli argument exited non-zero"
+[[ "$out" = "stub: file.acbrninterface cli" ]] || fail "later cli argument hijacked the launch: $out"
 
 echo "AppRun desktop integration ok"

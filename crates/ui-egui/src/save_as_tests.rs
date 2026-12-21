@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Native Save as accepts both file formats; .fig copies preserve native save state.
 
 use std::path::PathBuf;
@@ -74,7 +74,7 @@ fn toast(app: &FigApp) -> &str {
 }
 
 fn expected_picker() -> Vec<(String, String, Vec<String>)> {
-    vec![("Save as".into(), "Prototype.mostinterface".into(), vec!["figcraft".into(), "fig".into()])]
+    vec![("Save as".into(), "Prototype.acbrninterface".into(), vec!["figcraft".into(), "fig".into()])]
 }
 
 #[test]
@@ -112,7 +112,7 @@ fn a_pathless_engine_request_uses_the_same_platform_picker() {
 #[test]
 fn native_paths_and_an_extensionless_default_save_native_files_and_show_the_written_name() {
     let temp = Temp::new();
-    for (chosen, written) in [("native", "native.mostinterface"), ("saved.mostinterface", "saved.mostinterface"), ("upper.FIGCRAFT", "upper.FIGCRAFT")] {
+    for (chosen, written) in [("native", "native.acbrninterface"), ("saved.acbrninterface", "saved.acbrninterface"), ("upper.FIGCRAFT", "upper.FIGCRAFT")] {
         let (mut app, picks) = app(Some(temp.path(chosen)));
         app.save_as_dialog();
         app.poll_dialog(&egui::Context::default());
@@ -135,7 +135,7 @@ fn returned_fig_paths_export_real_copies_without_changing_native_save_state() {
     for name in ["copy.fig", "upper.FIG"] {
         let path = temp.path(name);
         let (mut app, picks) = app(Some(path.clone()));
-        let native = temp.path("working.mostinterface").to_string_lossy().into_owned();
+        let native = temp.path("working.acbrninterface").to_string_lossy().into_owned();
         app.session.ds_mut().unwrap().path = Some(native.clone());
         let before = app.session.doc().unwrap().clone();
         app.save_as_dialog();
@@ -171,7 +171,7 @@ fn a_fig_copy_reports_actual_engine_warnings_and_keeps_the_original_content() {
 #[test]
 fn cancelling_the_platform_dialog_preserves_document_selection_path_and_dirty_state() {
     let (mut app, picks) = app(None);
-    app.session.ds_mut().unwrap().path = Some("working.mostinterface".into());
+    app.session.ds_mut().unwrap().path = Some("working.acbrninterface".into());
     let before = app.session.doc().unwrap().clone();
     let selection = app.session.ds().unwrap().selection.clone();
     app.save_as_dialog();
@@ -179,7 +179,7 @@ fn cancelling_the_platform_dialog_preserves_document_selection_path_and_dirty_st
     assert_eq!(*picks.lock().unwrap(), expected_picker());
     assert_eq!(app.session.doc().unwrap(), &before);
     assert_eq!(app.session.ds().unwrap().selection, selection);
-    assert_eq!(app.session.ds().unwrap().path.as_deref(), Some("working.mostinterface"));
+    assert_eq!(app.session.ds().unwrap().path.as_deref(), Some("working.acbrninterface"));
     assert!(app.session.ds().unwrap().is_dirty());
     assert!(app.ui.toast.is_none());
 }
@@ -198,14 +198,14 @@ fn unsupported_extensions_are_rejected_without_overwriting_the_chosen_file() {
         assert_eq!(app.session.doc().unwrap(), &before);
         assert!(app.session.ds().unwrap().path.is_none());
         assert!(app.session.ds().unwrap().is_dirty());
-        assert_eq!(toast(&app), "Use the .mostinterface or .fig extension.");
+        assert_eq!(toast(&app), "Use the .acbrninterface or .fig extension.");
     }
 }
 
 #[test]
 fn adding_the_default_extension_never_overwrites_another_existing_path_without_confirmation() {
     let temp = Temp::new();
-    let path = temp.path("existing.mostinterface");
+    let path = temp.path("existing.acbrninterface");
     std::fs::write(&path, b"existing document").unwrap();
     let (mut app, _) = app(Some(temp.path("existing")));
     app.save_as_dialog();
@@ -214,18 +214,18 @@ fn adding_the_default_extension_never_overwrites_another_existing_path_without_c
     assert!(!temp.path("existing").exists());
     assert!(app.session.ds().unwrap().path.is_none());
     assert!(app.session.ds().unwrap().is_dirty());
-    assert_eq!(toast(&app), "A .mostinterface file with this name already exists. Choose its full name to confirm replacement.");
+    assert_eq!(toast(&app), "A .acbrninterface file with this name already exists. Choose its full name to confirm replacement.");
 }
 
 #[test]
 fn fig_save_results_report_the_actual_name_and_plural_warning_count_without_marking_native_state_saved() {
     let (mut app, _) = app(None);
     let before = app.session.doc().unwrap().clone();
-    app.session.ds_mut().unwrap().path = Some("working.mostinterface".into());
+    app.session.ds_mut().unwrap().path = Some("working.acbrninterface".into());
     file_saved(&mut app, &json!({"format": "fig", "path": "written.fig", "warnings": ["synthetic warning", "another synthetic warning"]}));
     assert_eq!(toast(&app), "Exported written.fig; 2 kinds of content were left out");
     assert_eq!(app.session.doc().unwrap(), &before);
-    assert_eq!(app.session.ds().unwrap().path.as_deref(), Some("working.mostinterface"));
+    assert_eq!(app.session.ds().unwrap().path.as_deref(), Some("working.acbrninterface"));
     assert!(app.session.ds().unwrap().is_dirty());
 }
 
@@ -233,7 +233,7 @@ fn fig_save_results_report_the_actual_name_and_plural_warning_count_without_mark
 fn save_with_a_native_path_keeps_using_it_without_a_dialog() {
     let temp = Temp::new();
     let (mut app, picks) = app(None);
-    let path = temp.path("working.mostinterface");
+    let path = temp.path("working.acbrninterface");
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("shape.rectangle", json!({"width": 10, "height": 20})).unwrap();
     assert!(app.session.ds().unwrap().is_dirty());
@@ -247,12 +247,12 @@ fn save_with_a_native_path_keeps_using_it_without_a_dialog() {
 #[test]
 fn saving_legacy_fig_paths_keeps_the_success_toast_and_original_source_bytes() {
     for legacy_name in ["legacy.fig", "legacy.FIG"] {
-        for destination in ["corrected.mostinterface", "copy.fig"] {
+        for destination in ["corrected.acbrninterface", "copy.fig"] {
             let temp = Temp::new();
             let target = temp.path(destination);
             let legacy = temp.path(legacy_name);
             let (mut app, picks) = app(Some(target.clone()));
-            let original = temp.path("original.mostinterface");
+            let original = temp.path("original.acbrninterface");
             app.run("file.saveAs", json!({"path": original})).unwrap();
             std::fs::rename(&original, &legacy).unwrap();
             let legacy_path = legacy.to_string_lossy().into_owned();
@@ -267,8 +267,8 @@ fn saving_legacy_fig_paths_keeps_the_success_toast_and_original_source_bytes() {
             assert!(target.is_file());
             assert!(app.ui.last_error.is_none());
             assert_eq!(app.session.doc().unwrap(), &before);
-            if destination == "corrected.mostinterface" {
-                assert_eq!(toast(&app), "Saved corrected.mostinterface");
+            if destination == "corrected.acbrninterface" {
+                assert_eq!(toast(&app), "Saved corrected.acbrninterface");
                 assert_eq!(app.session.ds().unwrap().path.as_deref(), target.to_str());
                 assert!(!app.session.ds().unwrap().is_dirty());
             } else {
@@ -307,7 +307,7 @@ fn an_empty_destination_is_rejected_without_writing_or_changing_save_state() {
     assert_eq!(app.session.doc().unwrap(), &before);
     assert!(app.session.ds().unwrap().path.is_none());
     assert!(app.session.ds().unwrap().is_dirty());
-    assert_eq!(toast(&app), "Use the .mostinterface or .fig extension.");
+    assert_eq!(toast(&app), "Use the .acbrninterface or .fig extension.");
 }
 
 #[test]

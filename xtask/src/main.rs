@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Project tasks: `cargo xtask <task>`.
 //!
 //! - `ci`      fmt check, clippy -D warnings, tests, the translation report, layers, assets, docs, wasm
@@ -12,7 +12,7 @@
 //!   (what a merge that keeps both sides leaves)
 //! - `parity`  menu-catalog coverage → docs/parity-checklist.md
 //! - `version` print the version, or `version set X.Y.Z`
-//! - `icon`    regenerate the app icon PNGs/ICO from assets/app-icon/most-interface.svg (needs resvg)
+//! - `icon`    regenerate the app icon PNGs/ICO from assets/app-icon/acbrn-interface.svg (needs resvg)
 //! - `wasm`    check the core crates and web app for wasm32, and build the plugin SDK and examples
 //! - `plugins` format-check, lint, test and build the plugin SDK and example plugins (`plugins/`, a
 //!   workspace of its own) for wasm32: `<target>/plugins/dist/<example>/` holds each manifest and
@@ -109,7 +109,7 @@ fn wasm() -> bool {
         "-p",
         "figcraft-ui-egui",
         "-p",
-        "most-interface-web",
+        "acbrn-interface-web",
     ])) && plugins()
 }
 
@@ -141,7 +141,7 @@ fn plugins() -> bool {
         let module = format!("{}.wasm", name.replace('-', "_"));
         let dist = target.join("plugins/dist").join(name);
         let copied = std::fs::create_dir_all(&dist)
-            .and_then(|()| std::fs::copy(root.join("plugins/examples").join(name).join("most-interface-plugin.json"), dist.join("most-interface-plugin.json")))
+            .and_then(|()| std::fs::copy(root.join("plugins/examples").join(name).join("acbrn-interface-plugin.json"), dist.join("acbrn-interface-plugin.json")))
             .and_then(|_| std::fs::copy(target.join("wasm32-unknown-unknown/release").join(&module), dist.join(&module)));
         match copied {
             Ok(bytes) => eprintln!("plugins: {} ({} KB)", dist.display(), bytes / 1024),
@@ -154,11 +154,11 @@ fn plugins() -> bool {
     true
 }
 
-/// Engine/render timings (`most-interface-cli perf`) and UI frame timings (an ignored test driving the
+/// Engine/render timings (`acbrn-interface-cli perf`) and UI frame timings (an ignored test driving the
 /// whole UI headless), release builds, for each comma-separated document size in layers.
 fn bench(sizes: &str) -> bool {
-    run(cargo().args(["run", "--release", "-p", "most-interface-cli", "--", "perf", "--layers", sizes]))
-        && run(cargo().env("MOST_INTERFACE_BENCH_LAYERS", sizes).args([
+    run(cargo().args(["run", "--release", "-p", "acbrn-interface-cli", "--", "perf", "--layers", sizes]))
+        && run(cargo().env("ACBRN_INTERFACE_BENCH_LAYERS", sizes).args([
             "test",
             "--release",
             "-p",
@@ -246,7 +246,7 @@ fn parity() -> bool {
         .map(|d| d.trim().to_string())
         .unwrap_or_default();
     let mut md = format!(
-        "# Parity checklist\n\n> **Generated:** {date} by `cargo xtask parity`. Do not edit by hand.\n\nMost Interface commands registered for the incumbent's main menu and toolbar ({} commands in the engine).\n\n**{done} / {total} menu items ({pct:.1}%)**\n\n",
+        "# Parity checklist\n\n> **Generated:** {date} by `cargo xtask parity`. Do not edit by hand.\n\nA.CBRN! Interface commands registered for the incumbent's main menu and toolbar ({} commands in the engine).\n\n**{done} / {total} menu items ({pct:.1}%)**\n\n",
         figcraft_engine::all_commands().len()
     );
     if missing.is_empty() {

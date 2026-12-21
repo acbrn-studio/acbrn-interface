@@ -1,5 +1,5 @@
 {
-  "id": "org.mostinterface.examples.export-names",
+  "id": "org.acbrninterface.examples.export-names",
   "name": "Export names",
   "version": "1.0.0",
   "description": "Saves the names of the selected layers as a text file, one per line.",

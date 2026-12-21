@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Depth refusal through the actual CLI, including its exit status and destination writes.
 
 use figcraft_doc::color::{Color, Paint};
@@ -19,13 +19,13 @@ fn export_depth_cli_refuses_partial_files_and_accepts_an_inner_root() {
     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
     let dir = std::env::temp_dir().join(format!("figcraft-cli-depth-process-{}-{stamp}", std::process::id()));
     std::fs::create_dir(&dir).unwrap();
-    let input = dir.join("deep.mostinterface");
+    let input = dir.join("deep.acbrninterface");
     std::fs::write(&input, figcraft_format::save_bytes(&doc, None).unwrap()).unwrap();
     for ext in ["svg", "pdf"] {
         let path = dir.join(format!("previous.{ext}"));
         std::fs::write(&path, b"previous export").unwrap();
         for verb in ["convert", "export"] {
-            let mut command = Command::new(env!("CARGO_BIN_EXE_most-interface-cli"));
+            let mut command = Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"));
             command.arg(verb).arg(&input);
             if verb == "export" {
                 command.arg("-o");
@@ -38,7 +38,7 @@ fn export_depth_cli_refuses_partial_files_and_accepts_an_inner_root() {
             assert_eq!(std::fs::read(&path).unwrap(), b"previous export");
         }
         let inner = dir.join(format!("inner.{ext}"));
-        let output = Command::new(env!("CARGO_BIN_EXE_most-interface-cli"))
+        let output = Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"))
             .arg("export")
             .arg(&input)
             .arg("-o")

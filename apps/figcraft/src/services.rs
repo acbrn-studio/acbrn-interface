@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Desktop services: native file dialogs, clipboard, URLs, persisted preferences.
 
 use std::cell::RefCell;
@@ -28,9 +28,14 @@ pub struct Desktop {
     last_folder: Arc<Mutex<Option<PathBuf>>>,
 }
 
-/// The settings folder's name in the platform folder, as it always was (the suite keeps existing
-/// folder names), and craft-settings' app id: `MOST_INTERFACE_CONFIG_DIR` names another folder.
-const APP_ID: &str = "Most Interface";
+/// The settings folder's name in the platform folder, and craft-settings' app id:
+/// `ACBRN_INTERFACE_CONFIG_DIR` names another folder. Plain letters on purpose: the variable's
+/// name is derived from it.
+const APP_ID: &str = "ACBRN Interface";
+
+/// The folder's name before the A.CBRN! rename (2026-12-21). A new folder without preferences
+/// starts with a copy of this one's, so nobody loses their settings with the update.
+const APP_ID_ANTERIOR: &str = "Most Interface";
 
 /// Where the preferences, recovery copies and installed plugins live ([`settings_dir`]).
 pub fn config_dir() -> Option<PathBuf> {
@@ -50,16 +55,20 @@ fn platform_dir() -> Option<PathBuf> {
 }
 
 /// The settings folder by the suite's rules (craft-settings), from what `probe` sees:
-/// `MOST_INTERFACE_CONFIG_DIR` (set but empty: none, nothing read or written); a `portable` file next
+/// `ACBRN_INTERFACE_CONFIG_DIR` (set but empty: none, nothing read or written); a `portable` file next
 /// to the executable (next to the `.app` on macOS), which puts them in `config/` beside it; else
-/// `Most Interface` in the platform folder, where they always were. A portable folder without
+/// `A.CBRN! Interface` in the platform folder, where they always were. A portable folder without
 /// preferences yet starts with a copy of the platform folder's, so an existing copy that becomes
 /// portable keeps its settings; the original stays for an installed app. No platform folder: none.
 pub(crate) fn settings_dir(probe: &craft_settings::Probe) -> Option<PathBuf> {
     use craft_settings::{Location, Portable, Rule};
     let resolved = craft_settings::paths::resolve(APP_ID, &Portable::DEFAULT, &Location::Auto, probe);
     match (&resolved.rule, &resolved.dir, &probe.platform_config_dir) {
-        (Rule::Portable, Some(dir), Some(platform)) => seed(dir, &platform.join(APP_ID)),
+        (Rule::Portable, Some(dir), Some(platform)) => {
+            seed(dir, &platform.join(APP_ID));
+            seed(dir, &platform.join(APP_ID_ANTERIOR));
+        }
+        (_, Some(dir), Some(platform)) if *dir == platform.join(APP_ID) => seed(dir, &platform.join(APP_ID_ANTERIOR)),
         // The current directory instead: settings would follow wherever the app was started.
         (Rule::Fallback, ..) => return None,
         _ => {}
@@ -440,7 +449,7 @@ fn read_clipboard<T>(c: &mut arboard::Clipboard, read: fn(&mut arboard::Clipboar
 /// Native Save as filters; other callers keep their existing combined filter.
 fn save_filters<'a>(exts: &'a [&'a str]) -> Vec<(&'static str, &'a [&'a str])> {
     if exts == ["figcraft", "fig"] {
-        vec![("Most Interface (.mostinterface)", &exts[..1]), (figcraft_ui_egui::i18n::tr(".fig (experimental)"), &exts[1..])]
+        vec![("A.CBRN! Interface (.acbrninterface)", &exts[..1]), (figcraft_ui_egui::i18n::tr(".fig (experimental)"), &exts[1..])]
     } else {
         vec![("File", exts)]
     }
@@ -574,9 +583,9 @@ impl Services for Desktop {
 pub fn window_icon() -> Option<egui::IconData> {
     // macOS wants Apple's padded grid; the other platforms the rounded tile edge to edge.
     #[cfg(target_os = "macos")]
-    let bytes = include_bytes!("../../../assets/app-icon/most-interface-256.png");
+    let bytes = include_bytes!("../../../assets/app-icon/acbrn-interface-256.png");
     #[cfg(not(target_os = "macos"))]
-    let bytes = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.grupomostmexico.mostinterface.png");
+    let bytes = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.acbrn.interface.png");
     let img = image::load_from_memory(bytes).ok()?.to_rgba8();
     let (w, h) = img.dimensions();
     Some(egui::IconData { rgba: img.into_raw(), width: w, height: h })
@@ -647,7 +656,7 @@ mod save_filter_tests {
         let extensions = ["figcraft", "fig"];
         assert_eq!(
             save_filters(&extensions),
-            vec![("Most Interface (.mostinterface)", &extensions[..1]), (figcraft_ui_egui::i18n::tr(".fig (experimental)"), &extensions[1..])]
+            vec![("A.CBRN! Interface (.acbrninterface)", &extensions[..1]), (figcraft_ui_egui::i18n::tr(".fig (experimental)"), &extensions[1..])]
         );
     }
 

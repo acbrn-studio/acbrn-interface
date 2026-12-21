@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Comments: add, reply, edit, react, resolve, read state, delete, find and reveal comment threads.
 //!
 //! Messages are addressed by `reply` (an index into the replies; omitted: the thread's first
@@ -605,7 +605,7 @@ fn prompt_text(doc: &Document, path: Option<&str>, comments: &[&Comment]) -> (St
     let name = single_line(&raw_name);
     let path_text = single_line(&raw_path);
     let mut out = String::new();
-    let _ = writeln!(out, "# Most Interface feedback\n");
+    let _ = writeln!(out, "# A.CBRN! Interface feedback\n");
     let _ = writeln!(out, "Document: {name}");
     let _ = writeln!(out, "Path: {path_text}");
     let _ = writeln!(out, "Threads: {}\n", comments.len());
@@ -616,7 +616,7 @@ fn prompt_text(doc: &Document, path: Option<&str>, comments: &[&Comment]) -> (St
         }
         return (out, header_truncated);
     }
-    let _ = writeln!(out, "Fix these comments in the Most Interface document. For each thread:");
+    let _ = writeln!(out, "Fix these comments in the A.CBRN! Interface document. For each thread:");
     let _ = writeln!(out, "1. Inspect the anchored layer with get_node and the frame with screenshot.");
     let _ = writeln!(out, "2. Make the smallest change that answers the comment; put one thread's edits in one batch.");
     let _ = writeln!(

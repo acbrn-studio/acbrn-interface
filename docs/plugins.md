@@ -1,8 +1,8 @@
-<!-- Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
-# Most Interface plugins
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
+# A.CBRN! Interface plugins
 
-A Most Interface plugin is a WebAssembly module with a small JSON manifest. It acts on the document only
-through Most Interface's commands, the same ones the menus, the CLI, the control channel and the MCP
+A A.CBRN! Interface plugin is a WebAssembly module with a small JSON manifest. It acts on the document only
+through A.CBRN! Interface's commands, the same ones the menus, the CLI, the control channel and the MCP
 server run (`figcraft-cli commands` lists them), so a plugin can do what a script can do, within the
 permissions its manifest asks for, and nothing more.
 
@@ -14,17 +14,17 @@ permissions its manifest asks for, and nothing more.
   so is everything one callback from its panel does. When a run or a callback fails (the plugin
   returns an error, traps, panics or runs out of fuel or memory), the document, selection and page
   are put back as they were.
-- **Panels and settings (API 2).** A plugin can show a small panel of its own while it runs: Most Interface
+- **Panels and settings (API 2).** A plugin can show a small panel of its own while it runs: A.CBRN! Interface
   draws its fields and buttons with its own widgets and calls the plugin back when one is used. A
   plugin can also keep settings from one run to the next.
 - **Widgets (API 3).** A plugin can put a layer of its own on the canvas: it describes the layer
-  (frames with auto layout, text, shapes, images), Most Interface builds it, and a click on one of its
+  (frames with auto layout, text, shapes, images), A.CBRN! Interface builds it, and a click on one of its
   parts calls the plugin back to redraw it from its state, which is kept in the document. Since
   API 4 a widget can also have editable text fields and a small property menu, since API 5 it
   can open its plugin's panel, whose buttons and fields redraw it, and since API 6 it can draw
   lines and SVG pictures.
 - **Permissions.** The manifest says whether the plugin only reads the document or may edit it, and
-  can narrow the commands it may call. Most Interface enforces both.
+  can narrow the commands it may call. A.CBRN! Interface enforces both.
 - **Distribution.** A team's own `figcraft-server` can keep a plugin directory: plugins are
   published to it with the server's key, browsed and installed from Plugins ▸ Manage plugins, and
   updated when a newer version is published (see [Plugin directories](#plugin-directories)). No
@@ -53,7 +53,7 @@ large data instead of logging it in full.
 
 ## Using plugins
 
-- **Plugins ▸ Development ▸ Import plugin from manifest…** picks a `most-interface-plugin.json`. The
+- **Plugins ▸ Development ▸ Import plugin from manifest…** picks a `acbrn-interface-plugin.json`. The
   plugin is kept in the preferences and its module is read again on every run, so a rebuilt
   development plugin runs its new code without importing it again.
 - The desktop app saves the preferences the moment a plugin is imported, installed, updated or
@@ -61,7 +61,7 @@ large data instead of logging it in full.
   killed app never loses them; it doesn't wait until it quits.
 - The installed plugins head the **Plugins** menu: a plugin with one command is an item, one with
   several a submenu. A command with parameters (an ellipsis after its name) first opens a small form
-  with a field per parameter, drawn with Most Interface's own widgets; **Run** runs it.
+  with a field per parameter, drawn with A.CBRN! Interface's own widgets; **Run** runs it.
 - **Plugins ▸ Run last plugin** (⌥⌘P on macOS, Ctrl+Alt+Shift+P on Windows and Linux, where
   Ctrl+Alt+P is Pixel preview) runs the last plugin command again with the same parameters.
 - **Plugins ▸ Manage plugins…** has two tabs. **Installed** lists the installed plugins (version,
@@ -75,8 +75,8 @@ A message the plugin shows (`notify`) appears as a toast; so does a text result.
 
 **Plugin panels.** A plugin written for API 2 can show a panel while it runs: a floating window,
 first placed beside the properties panel (drag its title bar to move it), with the plugin's notes,
-pictures, fields (text, number, slider, checkbox, menu, list, colour) and buttons, drawn with Most Interface's own widgets
-and named for screen readers. A colour field's swatch opens Most Interface's colour picker (the plugin hears
+pictures, fields (text, number, slider, checkbox, menu, list, colour) and buttons, drawn with A.CBRN! Interface's own widgets
+and named for screen readers. A colour field's swatch opens A.CBRN! Interface's colour picker (the plugin hears
 of the colour when a drag in the picker ends); its hex can also be typed. Pressing a button or
 changing a field calls the plugin back with every field's value; what that callback does is one
 undo step (none when it changes nothing), and the plugin can update the panel or close it. The
@@ -130,28 +130,28 @@ From scripts, the CLI and MCP the same commands apply, panels included:
 ```jsonl
 {"command": "plugin.import", "params": {"path": "plugins/tidy-names"}}
 {"command": "select.all", "params": {}}
-{"command": "plugin.run", "params": {"id": "org.mostinterface.examples.tidy-names", "command": "tidy", "params": {"case": "Title Case"}}}
+{"command": "plugin.run", "params": {"id": "org.acbrninterface.examples.tidy-names", "command": "tidy", "params": {"case": "Title Case"}}}
 {"command": "plugin.import", "params": {"path": "target/plugins/dist/swatch-grid"}}
-{"command": "plugin.run", "params": {"id": "org.mostinterface.examples.swatch-grid", "command": "panel"}}
-{"command": "plugin.event", "params": {"id": "org.mostinterface.examples.swatch-grid", "control": "palette", "value": "Ocean"}}
-{"command": "plugin.event", "params": {"id": "org.mostinterface.examples.swatch-grid", "control": "generate"}}
-{"command": "plugin.close", "params": {"id": "org.mostinterface.examples.swatch-grid"}}
+{"command": "plugin.run", "params": {"id": "org.acbrninterface.examples.swatch-grid", "command": "panel"}}
+{"command": "plugin.event", "params": {"id": "org.acbrninterface.examples.swatch-grid", "control": "palette", "value": "Ocean"}}
+{"command": "plugin.event", "params": {"id": "org.acbrninterface.examples.swatch-grid", "control": "generate"}}
+{"command": "plugin.close", "params": {"id": "org.acbrninterface.examples.swatch-grid"}}
 {"command": "plugin.import", "params": {"path": "target/plugins/dist/counter"}}
-{"command": "widget.insert", "params": {"plugin": "org.mostinterface.examples.counter", "x": 0, "y": 0}}
+{"command": "widget.insert", "params": {"plugin": "org.acbrninterface.examples.counter", "x": 0, "y": 0}}
 {"command": "widget.list", "params": {}}
 {"command": "widget.click", "params": {"id": 12, "target": "increment"}}
 {"command": "widget.setText", "params": {"id": 12, "field": "label", "value": "Votes"}}
 {"command": "widget.menu", "params": {"id": 12, "item": "color", "value": "#14AE5C"}}
 ```
 
-`figcraft-cli run script.jsonl --in design.mostinterface --out tidy.mostinterface` runs that headless; over
+`figcraft-cli run script.jsonl --in design.acbrninterface --out tidy.acbrninterface` runs that headless; over
 MCP, `run_command` takes the same ids. A session started by the CLI or the MCP server starts with no
 plugins: import them in the script.
 
 | Command | Params | Does |
 |---|---|---|
 | `plugin.list` | `{}` | `{plugins: [{id, name, version, description, main, api, permissions, commands, path, loaded}], last: {id, command}}` |
-| `plugin.import` | `{path}` or `{manifest, wasm}` | `path` is a `most-interface-plugin.json` or its folder. Without files (the browser, tests), pass the manifest (an object or JSON text) and the module as base64 `wasm`; such a plugin lasts for the session only. A plugin with the same id is replaced. The module is checked first. |
+| `plugin.import` | `{path}` or `{manifest, wasm}` | `path` is a `acbrn-interface-plugin.json` or its folder. Without files (the browser, tests), pass the manifest (an object or JSON text) and the module as base64 `wasm`; such a plugin lasts for the session only. A plugin with the same id is replaced. The module is checked first. |
 | `plugin.remove` | `{id}` | Uninstalls it. |
 | `plugin.run` | `{id, command?, params?, fuel?}` | Runs a command (default: the first) with its parameters checked against the manifest and the missing ones filled with their defaults; `fuel` lowers the instruction budget (for the panel's callbacks too). Returns `{plugin, command, output, logs, calls, fuel, panel}`; `output` is the plugin's result, parsed as JSON when it is JSON; `panel` is the plugin's open panel (as `plugin.ui` returns it) or null. |
 | `plugin.ui` | `{id?}` | Plugin `id`'s open panel: `{plugin, command, title, controls, values}` (`values`: every field's current value by name), or null. Without `id`, the panel opened last. |
@@ -167,7 +167,7 @@ plugins: import them in the script.
 | `widget.list` | `{}` | `{widgets: [{id, plugin, name, page, state, targets, fields, menu}]}`: every widget in the file. |
 | `plugin.directory.list` | `{server?, query?}` | The plugin directory at `server` (`ws://host:port/`; default: the one browsed last): `{server, plugins: [{id, name, version, description, author, api, access, commands, widget, bytes, sha256, published, versions, installed, update}]}`, the latest version of each plugin whose id, name, description or author contains `query`. `installed` is the installed version (or null), `update` whether the listed one is newer. |
 | `plugin.directory.install` | `{id, version?, confirm, server?, sha256?}` | Downloads version `version` (default: the latest) and installs it, or updates the installed one. `confirm` must be `true` (installing runs the plugin's code: show its permissions first); without it nothing is downloaded. The download must match the SHA-256 the directory lists (and `sha256`, the one shown, when given). Returns `{installed, name, version, permissions, sha256, path, source, replaced}`. |
-| `plugin.directory.publish` | `{path \| plugin, server}` | Publishes a plugin folder (or its `most-interface-plugin.json`), or an installed plugin, as a new version. `server` carries the server's key: `ws://host:port/?key=…`. Returns `{published, server}`. |
+| `plugin.directory.publish` | `{path \| plugin, server}` | Publishes a plugin folder (or its `acbrn-interface-plugin.json`), or an installed plugin, as a new version. `server` carries the server's key: `ws://host:port/?key=…`. Returns `{published, server}`. |
 | `plugin.directory.unpublish` | `{id, version?, server}` | Removes one version (default: every version) from the directory; needs the key. Returns `{id, removed}`. |
 
 ## Plugin directories
@@ -192,21 +192,21 @@ checked like an imported plugin (manifest, plugin API version, the module compil
 asset names) before anything is written. A plugin installed this way runs in the same sandbox,
 with the same limits and its manifest's permissions, as any other.
 
-The desktop app keeps such plugins per user, beside its settings (`Plugins/` in Most Interface's settings
-folder: `%APPDATA%\Most Interface` on Windows, `~/Library/Application Support/Most Interface` on macOS,
-`~/.config/Most Interface` elsewhere; `config/` beside the executable in a portable copy), each in a folder of its own named by a hash of its id, with its
+The desktop app keeps such plugins per user, beside its settings (`Plugins/` in A.CBRN! Interface's settings
+folder: `%APPDATA%\A.CBRN! Interface` on Windows, `~/Library/Application Support/A.CBRN! Interface` on macOS,
+`~/.config/A.CBRN! Interface` elsewhere; `config/` beside the executable in a portable copy), each in a folder of its own named by a hash of its id, with its
 module and its assets. The CLI and the MCP server install for the session only.
 
 **Updating.** When the directory has a newer version than the one installed, the plugin's row
 offers **Update**, with the same confirmation (the permissions may have changed). Browsing again is
 the update check; nothing checks in the background. **Remove** uninstalls it and deletes its folder.
 
-**Publishing.** A plugin folder holds `most-interface-plugin.json`, the module its `main` names and, if
+**Publishing.** A plugin folder holds `acbrn-interface-plugin.json`, the module its `main` names and, if
 you like, an `assets/` folder of up to 32 plain files (an icon, a licence) that are installed with
 it. Publish it with the server's key:
 
 ```sh
-MOST_INTERFACE_SERVER_KEY=<key> figcraft-cli plugin publish target/plugins/dist/counter --server ws://host:47900/
+ACBRN_INTERFACE_SERVER_KEY=<key> figcraft-cli plugin publish target/plugins/dist/counter --server ws://host:47900/
 ```
 
 (the key may also be in the address, `?key=…`, but the environment keeps it out of your shell
@@ -219,11 +219,11 @@ remove`) takes a version, or the whole plugin, down; installed copies keep worki
 plugin directory requests (`plugin.directory.*` says so). Import plugins with `plugin.import
 {manifest, wasm}` there.
 
-## The manifest: `most-interface-plugin.json`
+## The manifest: `acbrn-interface-plugin.json`
 
 ```json
 {
-  "id": "org.mostinterface.examples.swatch-grid",
+  "id": "org.acbrninterface.examples.swatch-grid",
   "name": "Swatch grid",
   "version": "1.0.0",
   "description": "Makes a grid of colour swatches from a palette of hex colours.",
@@ -254,8 +254,8 @@ plugin directory requests (`plugin.directory.*` says so). Import plugins with `p
 | `version`, `description` | Optional text. A plugin published to a [directory](#plugin-directories) needs a `version` of one to four numbers (`1.2.0`), each version newer than the last. |
 | `author` | Optional: who made it, as you type it (64 characters at most); plugin directories show it. |
 | `main` | Required. The module, a `.wasm` path relative to the manifest, inside its folder. |
-| `api` | The plugin API version the plugin was written for: `1` (the default), `2` (panels and settings), `3` (widgets), `4` (saving files, widget fields and property menus) or `5` (panels from widgets). A manifest asking for a newer one than Most Interface runs is refused, so a plugin that needs panels, widgets or `saveFile` fails clearly on an older Most Interface. |
-| `permissions.saveFile` | API 4: `true` lets the plugin offer a file to save (an exporter's output). Most Interface asks the user where it goes with its own Save dialog (a download in the browser); the plugin never gets a path. Manage plugins lists it ("can save files"). A plugin directory's entries don't carry it (their wire format stays as it is), so installing any API 4 plugin from one says it may offer files to save. |
+| `api` | The plugin API version the plugin was written for: `1` (the default), `2` (panels and settings), `3` (widgets), `4` (saving files, widget fields and property menus) or `5` (panels from widgets). A manifest asking for a newer one than A.CBRN! Interface runs is refused, so a plugin that needs panels, widgets or `saveFile` fails clearly on an older A.CBRN! Interface. |
+| `permissions.saveFile` | API 4: `true` lets the plugin offer a file to save (an exporter's output). A.CBRN! Interface asks the user where it goes with its own Save dialog (a download in the browser); the plugin never gets a path. Manage plugins lists it ("can save files"). A plugin directory's entries don't carry it (their wire format stays as it is), so installing any API 4 plugin from one says it may offer files to save. |
 | `widget` | API 3: `true` when the plugin draws a widget (it's listed in Plugins ▸ Widgets). |
 | `permissions.access` | `read` (the default): commands that leave the document as it is; such plugins also run from Dev Mode's Inspect tab. `write`: edits too. |
 | `permissions.commands` | Optional allowlist: exact command ids or prefixes ending in `*` (`node.*`). Empty: any command the access allows. |
@@ -264,12 +264,12 @@ plugin directory requests (`plugin.directory.*` says so). Import plugins with `p
 
 ## What a plugin can't do
 
-Whatever its manifest says, Most Interface refuses these calls (the plugin gets the refusal as an error
+Whatever its manifest says, A.CBRN! Interface refuses these calls (the plugin gets the refusal as an error
 it can handle):
 
 - read or write files: a plugin never gets a path or the disk. With `permissions.saveFile` it can
-  only hand Most Interface a file (one per run, 16 MB at most, a plain file name) for the user to save
-  through Most Interface's own dialog; the user can cancel it;
+  only hand A.CBRN! Interface a file (one per run, 16 MB at most, a plain file name) for the user to save
+  through A.CBRN! Interface's own dialog; the user can cancel it;
 - files and the app: `file.*`, `app.*`, `pref.*`, `help.*`, `library.add`, `libraries.*`,
   `image.place` with a `path` (pass the image as base64 `data` instead), `variable.export`,
   `codeConnect.export` and `component.playground` with a `path` (leave it out to get the result
@@ -309,7 +309,7 @@ Version 2 adds panels and settings to version 1, version 3 adds widgets, version
 widget events), version 5 lets a widget open its plugin's panel (no new imports), and version 6 adds lines and SVG to the widget description; a module written for an older version runs unchanged and gets the input it always
 got. A widget description with a field or a menu from a plugin whose manifest says `3` is refused, as
 is one with a line or an SVG from a manifest that says less than `6`,
-and a Most Interface that runs an older API refuses a manifest that asks for `4` when it's imported. Strings are UTF-8 `(ptr, len)` pairs in the plugin's linear memory; all values
+and a A.CBRN! Interface that runs an older API refuses a manifest that asks for `4` when it's imported. Strings are UTF-8 `(ptr, len)` pairs in the plugin's linear memory; all values
 are `i32`.
 
 The module **exports** `memory` and `figcraft_run(input_len) -> status`. When `figcraft_run` starts,
@@ -363,7 +363,7 @@ included, is refused when the plugin is imported):
 | `selection` | `() -> len` | The reply becomes the selected layer ids, a JSON array. |
 | `reply_len` | `() -> len` | The reply's length in bytes. |
 | `reply_read` | `(ptr, len) -> copied` | Copies up to `len` bytes of the reply to `ptr`. |
-| `log` | `(ptr, len)` | A line of the run's log (returned in `logs`, and written to Most Interface's log). |
+| `log` | `(ptr, len)` | A line of the run's log (returned in `logs`, and written to A.CBRN! Interface's log). |
 | `notify` | `(ptr, len)` | A short message for the user (a toast in the app). |
 | `set_output` | `(ptr, len)` | The run's result (JSON or text), or its error message when it fails. |
 | `ui_show` | `(ptr, len) -> status` | API 2. Shows the plugin's panel, or replaces the one showing (the panel spec below, as JSON); from a widget's callback, API 5. `1`: the spec is invalid, the reply says why. |
@@ -371,7 +371,7 @@ included, is refused when the plugin is imported):
 | `setting_get` | `(key_ptr, key_len) -> status` | API 2. `0`: the reply holds the setting's JSON. `1`: there is none. |
 | `setting_set` | `(key_ptr, key_len, value_ptr, value_len) -> status` | API 2. Stores JSON under the key, for this plugin only, kept with the preferences. `1`: refused (not JSON, a bad key, over 64 KB), the reply says why. |
 | `setting_delete` | `(key_ptr, key_len)` | API 2. Forgets a setting. |
-| `save_file` | `(name_ptr, name_len, mime_ptr, mime_len, data_ptr, data_len) -> status` | API 4, needs `permissions.saveFile`. Offers a file to save; Most Interface asks the user where it goes once the run succeeds. `1`: refused (no permission, a bad file name, over 16 MB, a second file in one run), the reply says why. |
+| `save_file` | `(name_ptr, name_len, mime_ptr, mime_len, data_ptr, data_len) -> status` | API 4, needs `permissions.saveFile`. Offers a file to save; A.CBRN! Interface asks the user where it goes once the run succeeds. `1`: refused (no permission, a bad file name, over 16 MB, a second file in one run), the reply says why. |
 | `widget_render` | `(ptr, len) -> status` | API 3. Draws the widget being inserted or clicked, or (API 5) the widget whose panel called back (the widget description below, as JSON). `1`: the description is invalid, the reply says why. A widget call that doesn't draw keeps the widget as it was (inserting one must draw it). |
 
 A pointer or length outside the plugin's memory traps, which fails the run. Host functions can only
@@ -399,7 +399,7 @@ base64, at most 256 KB and 4,096 pixels on a side; `label` is what screen reader
 shows if the picture can't be; no `name` needed), in order, each `name` unique. A field shows its `value`; a
 field without one keeps what the user entered before the panel was updated, so a plugin can update
 a note without resetting the other fields. Buttons next to each other share a row; the first button
-is the primary one. Most Interface checks the whole spec (sizes, kinds, options, bounds) and drops values
+is the primary one. A.CBRN! Interface checks the whole spec (sizes, kinds, options, bounds) and drops values
 that don't fit their field.
 
 ### Widget description
@@ -414,7 +414,7 @@ that don't fit their field.
 ```
 
 `state` is the widget's new state, a JSON object (left out: it keeps the one it has). `root` is the
-widget itself, a frame; Most Interface replaces everything inside it with the layers described and keeps
+widget itself, a frame; A.CBRN! Interface replaces everything inside it with the layers described and keeps
 the widget where it is (and its size, unless the description gives one). Every layer has a `type`
 (`frame`, `text`, `rectangle`, `ellipse`, `image`, and with API 6 `line` and `svg`) and may have a `name`, a `target` (clicking it
 calls the plugin back with that name: letters, digits, `.`, `-`, `_`), `x` and `y` (in its frame,
@@ -436,9 +436,9 @@ takes no `fill` and an SVG's only `opacity`.
 Any layer, the widget itself too, may have a `hover`: how it looks while the pointer is over
 it on the canvas, with `fill` (a text: `color`), `stroke` and `opacity` replacing its own,
 for example `"hover": {"fill": "#E0E0E0"}` on a button. It is shown as a live preview, never
-saved or sent to a live session, and needs no new API (a Most Interface that doesn't know it draws the
+saved or sent to a live session, and needs no new API (a A.CBRN! Interface that doesn't know it draws the
 layer as it is).
-Most Interface checks the whole description (kinds, sizes, numbers, colours, lengths, counts, depth,
+A.CBRN! Interface checks the whole description (kinds, sizes, numbers, colours, lengths, counts, depth,
 image sizes) and refuses it if anything is off.
 
 With API 4, `menu` beside `root` is the widget's property menu (left out: none), for example:
@@ -474,7 +474,7 @@ colours, and optionally `value`, one of them: the current one). Every redraw rep
   button redraws the widget with the count entered. It only reads the document.
 - **Export names** (`export-names`, API 4): saves the names of the selected layers (optionally the
   layers inside them too) as `layer-names.txt`. It reads the document and offers the file with
-  `save_file`; Most Interface asks where it goes.
+  `save_file`; A.CBRN! Interface asks where it goes.
 
 `cargo xtask plugins` (part of `cargo xtask wasm` and `cargo xtask ci`; it needs the
 `wasm32-unknown-unknown` target: `rustup target add wasm32-unknown-unknown`) checks, tests and
@@ -527,7 +527,7 @@ entry!(run);
 ```
 
 Build it with `cargo build --release --target wasm32-unknown-unknown`, put
-`target/wasm32-unknown-unknown/release/my_plugin.wasm` next to a `most-interface-plugin.json` whose `main`
+`target/wasm32-unknown-unknown/release/my_plugin.wasm` next to a `acbrn-interface-plugin.json` whose `main`
 names it, and import the manifest. The SDK gives `call`, `selection`, `log`, `notify` and the
 `Input` (`command`, `params` with `str`/`f64`/`bool` helpers, `selection`, and `event` when the
 panel calls back: `control`, `value` and every field's `values`); returning `Err` fails the run and
@@ -537,7 +537,7 @@ panel, `setting(key)`, `set_setting(key, &value)` and `delete_setting(key)` for 
 inserted or clicked, and `render_widget(&json!({"state": ..., "root": ...}))` to draw it. With
 `"api": 4`, `input.widget` also has `field` or `menu` and the `value` that came with it, and the
 description may have fields and a `menu`; with `"permissions": {"saveFile": true}` too,
-`save_file(name, mime, &bytes)` offers a file; Most Interface asks the user where it goes and the plugin
+`save_file(name, mime, &bytes)` offers a file; A.CBRN! Interface asks the user where it goes and the plugin
 never learns a path. Outside
 WebAssembly every host call fails, so the plugin's own logic can be unit-tested with `cargo test`.
 

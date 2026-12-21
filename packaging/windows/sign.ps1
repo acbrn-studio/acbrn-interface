@@ -15,7 +15,7 @@
   timestamp server, ...). Optional overrides: WINDOWS_TIMESTAMP_URL, SIGNTOOL (path to signtool.exe).
 
 .EXAMPLE
-  pwsh packaging/windows/sign.ps1 dist/most-interface.exe dist/Most Interface.msi
+  pwsh packaging/windows/sign.ps1 dist/acbrn-interface.exe dist/A.CBRN! Interface.msi
 #>
 param(
   [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)]
@@ -55,8 +55,8 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Most Interface', '/du', 'https://github.com/mapachstudio/most-interface')
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "most-interface-sign-$([IO.Path]::GetRandomFileName())"
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'A.CBRN! Interface', '/du', 'https://github.com/acbrn-studio/acbrn-interface')
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "acbrn-interface-sign-$([IO.Path]::GetRandomFileName())"
 New-Item -ItemType Directory -Path $tmp | Out-Null
 
 try {

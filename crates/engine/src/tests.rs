@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 use serde_json::json;
 
 use super::*;
@@ -685,9 +685,9 @@ fn find_replace_changing_only_the_case_replaces_every_occurrence() {
     let mut s = sess();
     let t = id(&s.execute("text.create", &json!({"text": "figcraft and FIGCRAFT, figcraft", "x": 0, "y": 0})).unwrap());
     let f = id(&s.execute("frame.create", &json!({"x": 0, "y": 80, "width": 50, "height": 50, "name": "figcraft / figcraft"})).unwrap());
-    s.execute("edit.findReplace", &json!({"find": "figcraft", "replace": "Most Interface", "layerNames": true})).unwrap();
-    assert_eq!(s.doc().unwrap().node(t).unwrap().kind.text().unwrap().characters, "Most Interface and Most Interface, Most Interface");
-    assert_eq!(s.doc().unwrap().node(f).unwrap().name, "Most Interface / Most Interface");
+    s.execute("edit.findReplace", &json!({"find": "figcraft", "replace": "A.CBRN! Interface", "layerNames": true})).unwrap();
+    assert_eq!(s.doc().unwrap().node(t).unwrap().kind.text().unwrap().characters, "A.CBRN! Interface and A.CBRN! Interface, A.CBRN! Interface");
+    assert_eq!(s.doc().unwrap().node(f).unwrap().name, "A.CBRN! Interface / A.CBRN! Interface");
 }
 
 /// Damaged and too-old `.sketch` data sent to the file commands (which the junk sweep skips) fail

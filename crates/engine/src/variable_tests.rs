@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Variable bindings through the session: binding, value edits and modes reach the layers.
 
 use serde_json::json;
@@ -53,7 +53,7 @@ fn initial_color_bindings_settle_in_constructor_and_loaders() {
     assert_dark_bound_color(state.doc().unwrap(), name_transform);
 
     let native = figcraft_format::save_bytes(&stale, None).unwrap();
-    let (loaded, _) = crate::cmd::file::load_bytes(&native, "bindings.mostinterface").unwrap();
+    let (loaded, _) = crate::cmd::file::load_bytes(&native, "bindings.acbrninterface").unwrap();
     // A native file settles when it opens as a document, not in the loader.
     let opened = Session::with_document(loaded);
     let loaded = opened.doc().unwrap();

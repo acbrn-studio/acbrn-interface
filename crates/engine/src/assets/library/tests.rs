@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Local libraries: publish, enable, place, update, read-only copies, damaged files.
 
 use super::*;
@@ -249,7 +249,7 @@ fn detaching_a_library_instance_counts_it(s: &mut Session, d: &std::path::Path, 
     assert_eq!((detached[0].library.as_str(), detached[0].count), (lid, 1));
     let report = crate::library_server::detached(s.doc().unwrap(), lid).expect("a report");
     assert_eq!(report.components, [(detached[0].key, 1)]);
-    let again = path_str(&d.join("app-detached.mostinterface"));
+    let again = path_str(&d.join("app-detached.acbrninterface"));
     ex(s, "file.saveAs", json!({"path": again}));
     let mut t = Session::empty();
     ex(&mut t, "file.open", json!({"path": again}));
@@ -265,7 +265,7 @@ fn detaching_a_library_instance_counts_it(s: &mut Session, d: &std::path::Path, 
 #[test]
 fn inserting_library_instances_counts_them() {
     let d = dir("inserted");
-    let lib_path = path_str(&d.join("kit.mostinterface"));
+    let lib_path = path_str(&d.join("kit.acbrninterface"));
     let mut lib = Session::new();
     kit(&mut lib);
     let lid = publish_to(&mut lib, &lib_path);
@@ -315,7 +315,7 @@ fn inserting_library_instances_counts_them() {
     let report = crate::library_server::inserted(s.doc().unwrap(), &lid).expect("a report");
     assert_eq!(report.components.iter().map(|c| c.1).collect::<Vec<_>>(), [5]);
     // Kept with the file.
-    let saved = path_str(&d.join("app.mostinterface"));
+    let saved = path_str(&d.join("app.acbrninterface"));
     ex(&mut s, "file.saveAs", json!({"path": saved}));
     let mut t = Session::empty();
     ex(&mut t, "file.open", json!({"path": saved}));
@@ -331,7 +331,7 @@ fn inserting_library_instances_counts_them() {
 #[test]
 fn add_place_and_update_keep_overrides() {
     let d = dir("flow");
-    let lib_path = path_str(&d.join("kit.mostinterface"));
+    let lib_path = path_str(&d.join("kit.acbrninterface"));
     let mut lib = Session::new();
     let k = kit(&mut lib);
     let lid = publish_to(&mut lib, &lib_path);
@@ -381,7 +381,7 @@ fn add_place_and_update_keep_overrides() {
     let card_inst = library_updates_flow(&mut s, &mut lib, &k, &lid, [b, b_label, remote_button, main]);
 
     // Saved and reopened, the document keeps its links, copies and records.
-    let user_path = path_str(&d.join("app.mostinterface"));
+    let user_path = path_str(&d.join("app.acbrninterface"));
     ex(&mut s, "file.saveAs", json!({"path": user_path}));
     let mut t = Session::empty();
     ex(&mut t, "file.open", json!({"path": user_path}));
@@ -403,7 +403,7 @@ fn add_place_and_update_keep_overrides() {
 #[test]
 fn library_styles_apply_and_import_with_pages() {
     let d = dir("styles");
-    let lib_path = path_str(&d.join("kit.mostinterface"));
+    let lib_path = path_str(&d.join("kit.acbrninterface"));
     let mut lib = Session::new();
     kit(&mut lib);
     let lid = publish_to(&mut lib, &lib_path);
@@ -420,7 +420,7 @@ fn library_styles_apply_and_import_with_pages() {
     assert_eq!(s.doc().unwrap().styles.len(), 1);
     assert!(s.execute("library.applyStyle", &json!({"library": lid, "style": "Nope", "ids": [r]})).is_err());
     let inst = idv(&ex(&mut s, "library.place", json!({"library": lid, "component": "Card", "x": 0, "y": 100})));
-    let path = path_str(&d.join("user.mostinterface"));
+    let path = path_str(&d.join("user.acbrninterface"));
     ex(&mut s, "file.saveAs", json!({"path": path}));
 
     // Importing that file's pages into another document brings the copies along.
@@ -450,15 +450,15 @@ fn library_styles_apply_and_import_with_pages() {
 fn bad_library_files_are_errors() {
     let d = dir("bad");
     let mut s = Session::new();
-    let missing = path_str(&d.join("missing.mostinterface"));
+    let missing = path_str(&d.join("missing.acbrninterface"));
     assert!(matches!(s.execute("library.add", &json!({"path": missing})), Err(EngineError::Other(_))));
-    let junk = d.join("junk.mostinterface");
+    let junk = d.join("junk.acbrninterface");
     std::fs::write(&junk, b"not a zip at all").unwrap();
     assert!(s.execute("library.add", &json!({"path": path_str(&junk)})).is_err());
     std::fs::write(&junk, b"{\"name\": \"json\"}").unwrap();
     assert!(s.execute("library.add", &json!({"path": path_str(&junk)})).is_err());
-    // A Most Interface file that was never published.
-    let plain = d.join("plain.mostinterface");
+    // A A.CBRN! Interface file that was never published.
+    let plain = d.join("plain.acbrninterface");
     std::fs::write(&plain, figcraft_format::save_bytes(&Document::new("Plain"), None).unwrap()).unwrap();
     let e = s.execute("library.add", &json!({"path": path_str(&plain)})).unwrap_err();
     assert!(e.to_string().contains("no published library"), "{e}");
@@ -467,18 +467,18 @@ fn bad_library_files_are_errors() {
     kit(&mut lib);
     ex(&mut lib, "library.publish", json!({}));
     let good = figcraft_format::save_bytes(lib.doc().unwrap(), None).unwrap();
-    let cut = d.join("cut.mostinterface");
+    let cut = d.join("cut.acbrninterface");
     std::fs::write(&cut, &good[..good.len() / 2]).unwrap();
     assert!(s.execute("library.add", &json!({"path": path_str(&cut)})).is_err());
     // Oversized files are refused before they are read.
-    let ok = d.join("ok.mostinterface");
+    let ok = d.join("ok.acbrninterface");
     std::fs::write(&ok, &good).unwrap();
     let mut cache = Cache::default();
     let e = cache.load_limited(&path_str(&ok), 16).unwrap_err();
     assert!(e.to_string().contains("too large"), "{e}");
     assert!(cache.load(&path_str(&ok)).is_ok());
     // Its own library can't be added to a file.
-    let own = d.join("own.mostinterface");
+    let own = d.join("own.acbrninterface");
     ex(&mut lib, "file.saveAs", json!({"path": path_str(&own)}));
     assert!(lib.execute("library.add", &json!({"path": path_str(&own)})).is_err());
     // Commands naming no library fail cleanly, and nothing was enabled.
@@ -492,7 +492,7 @@ fn bad_library_files_are_errors() {
 #[test]
 fn library_variants_swaps_and_undo() {
     let d = dir("variants");
-    let lib_path = path_str(&d.join("chips.mostinterface"));
+    let lib_path = path_str(&d.join("chips.acbrninterface"));
     let mut lib = Session::new();
     let mut variants = Vec::new();
     for (i, color) in ["#ff0000", "#00ff00"].iter().enumerate() {
@@ -535,7 +535,7 @@ fn library_variants_swaps_and_undo() {
 #[test]
 fn library_survives_saving_with_versions() {
     let d = dir("versions");
-    let path = path_str(&d.join("kit.mostinterface"));
+    let path = path_str(&d.join("kit.acbrninterface"));
     let mut lib = Session::new();
     kit(&mut lib);
     let r = ex(&mut lib, "library.publish", json!({}));

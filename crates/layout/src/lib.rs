@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Most Interface layout.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! A.CBRN! Interface layout.
 //!
 //! - [`layout_page`] / [`layout_frame`]: Figma-style auto layout. Children of an auto layout frame
 //!   are stacked horizontally or vertically (optionally wrapping, optionally aligned on their first

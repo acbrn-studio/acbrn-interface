@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-# Build and package Most Interface for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+# Build and package A.CBRN! Interface for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/most-interface-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/most-interface-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/most-interface-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/most-interface-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/most-interface-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/acbrn-interface-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/acbrn-interface-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/acbrn-interface-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/acbrn-interface-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/acbrn-interface-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # figcraft-cli is built and shipped next to figcraft once apps/figcraft-cli exists.
 #
@@ -24,7 +24,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=com.grupomostmexico.mostinterface
+APP_ID=com.acbrn.interface
 
 verify_sha256() {
   local expected="$1"
@@ -50,10 +50,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export MOST_INTERFACE_MAINTAINER="${MOST_INTERFACE_MAINTAINER:-Most Interface maintainers <soporte@grupomostmexico.com>}"
-BASENAME="most-interface-$VERSION-linux-$ARCH"
+export ACBRN_INTERFACE_MAINTAINER="${ACBRN_INTERFACE_MAINTAINER:-A.CBRN! Interface maintainers <soporte@acbrn.com>}"
+BASENAME="acbrn-interface-$VERSION-linux-$ARCH"
 
-echo "==> Most Interface $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]})"
+echo "==> A.CBRN! Interface $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]})"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   (cd "$ROOT" && cargo build --release --locked "${CARGO_PKGS[@]}" ${CROSS_TARGET:+--target "$CROSS_TARGET"})
@@ -71,12 +71,12 @@ done
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$MOST_INTERFACE_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$ACBRN_INTERFACE_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/most-interface"
-copy_docs "$STAGE/usr/share/doc/most-interface"
+mkdir -p "$STAGE/usr/share/doc/acbrn-interface"
+copy_docs "$STAGE/usr/share/doc/acbrn-interface"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
@@ -129,7 +129,7 @@ if has appimage; then
     echo "no pinned AppImage runtime for $ARCH; build the AppImage on x86_64 or aarch64" >&2
     exit 2
   fi
-  APPDIR="$WORK/Most Interface.AppDir"
+  APPDIR="$WORK/A.CBRN! Interface.AppDir"
   cp -R "$STAGE" "$APPDIR"
   # AppRun is a script, not a symlink: it installs the .desktop entry and icons into
   # $XDG_DATA_HOME before launching, so Wayland compositors can resolve the window's
@@ -178,8 +178,8 @@ if has appimage; then
   # file and fetch only the blocks that changed in a newer release, through the .zsync published
   # next to each AppImage on GitHub Releases. `latest` is the newest published release that is
   # not a pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-mapachstudio/most-interface}"
-  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|most-interface-*-linux-$ARCH.AppImage.zsync"
+  REPO="${GITHUB_REPOSITORY:-acbrn-studio/acbrn-interface}"
+  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|acbrn-interface-*-linux-$ARCH.AppImage.zsync"
   # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
   # so users don't need libfuse2 either. With zsyncmake on the host (CI installs the zsync
   # package) appimagetool also writes the .zsync, into its working directory, hence the cd.

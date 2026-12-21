@@ -7,13 +7,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>Most Interface</string>
+  <string>A.CBRN! Interface</string>
   <key>CFBundleName</key>
-  <string>Most Interface</string>
+  <string>A.CBRN! Interface</string>
   <key>CFBundleExecutable</key>
-  <string>Most Interface</string>
+  <string>A.CBRN! Interface</string>
   <key>CFBundleIdentifier</key>
-  <string>com.grupomostmexico.mostinterface</string>
+  <string>com.acbrn.interface</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -24,12 +24,12 @@
   <string>@SHORT_VERSION@</string>
   <key>CFBundleVersion</key>
   <string>@SHORT_VERSION@</string>
-  <key>Most InterfaceVersion</key>
+  <key>A.CBRN! InterfaceVersion</key>
   <string>@VERSION@</string>
-  <key>Most InterfaceBuildCommit</key>
+  <key>A.CBRN! InterfaceBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
-  <string>Most Interface</string>
+  <string>A.CBRN! Interface</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.graphics-design</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. Big Sur is the first release on
@@ -43,34 +43,34 @@
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the FigCraft authors; modificaciones Copyright (c) 2026 Grupo MOST. MIT OR Apache-2.0.</string>
+  <string>Copyright © the FigCraft authors; modificaciones Copyright (c) 2026 A.CBRN! Creative Studio. MIT OR Apache-2.0.</string>
 
-  <!-- Most Interface's own format. -->
+  <!-- A.CBRN! Interface's own format. -->
   <key>UTExportedTypeDeclarations</key>
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>com.grupomostmexico.mostinterface.document</string>
+      <string>com.acbrn.interface.document</string>
       <key>UTTypeDescription</key>
-      <string>Most Interface Document</string>
+      <string>A.CBRN! Interface Document</string>
       <key>UTTypeConformsTo</key>
       <array>
         <string>public.data</string>
         <string>public.content</string>
       </array>
       <key>UTTypeIconFile</key>
-      <string>Most Interface</string>
+      <string>A.CBRN! Interface</string>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
-        <array><string>mostinterface</string></array>
+        <array><string>acbrninterface</string></array>
         <key>public.mime-type</key>
-        <array><string>application/x-most-interface</string></array>
+        <array><string>application/x-acbrn-interface</string></array>
       </dict>
     </dict>
   </array>
 
-  <!-- Other apps' formats Most Interface opens, declared by their public type identifiers so Open With
+  <!-- Other apps' formats A.CBRN! Interface opens, declared by their public type identifiers so Open With
        knows them on a Mac without that app installed. -->
   <key>UTImportedTypeDeclarations</key>
   <array>
@@ -92,16 +92,16 @@
     </dict>
   </array>
 
-  <!-- most-interface://join?... live session invite links open Most Interface. -->
+  <!-- acbrn-interface://join?... live session invite links open A.CBRN! Interface. -->
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>com.grupomostmexico.mostinterface.invite</string>
+      <string>com.acbrn.interface.invite</string>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>CFBundleURLSchemes</key>
-      <array><string>most-interface</string></array>
+      <array><string>acbrn-interface</string></array>
     </dict>
   </array>
 
@@ -109,15 +109,15 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key>
-      <string>Most Interface Document</string>
+      <string>A.CBRN! Interface Document</string>
       <key>CFBundleTypeRole</key>
       <string>Editor</string>
       <key>LSHandlerRank</key>
       <string>Owner</string>
       <key>CFBundleTypeIconFile</key>
-      <string>Most Interface</string>
+      <string>A.CBRN! Interface</string>
       <key>LSItemContentTypes</key>
-      <array><string>com.grupomostmexico.mostinterface.document</string></array>
+      <array><string>com.acbrn.interface.document</string></array>
     </dict>
     <!-- Offered under "Open With", never forced as the default. -->
     <dict>

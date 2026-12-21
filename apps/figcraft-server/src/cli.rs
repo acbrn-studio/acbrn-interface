@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! The command line: `most-interface-server` serves; `key`, `files`, `links` and `plugins` manage the
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! The command line: `acbrn-interface-server` serves; `key`, `files`, `links` and `plugins` manage the
 //! data directory. When a server is running on the directory they ask it (so revoking a link
 //! disconnects whoever joined with it at once); otherwise they change the directory themselves.
 
@@ -21,7 +21,7 @@ use crate::store::{self, KEY, Store};
 pub const SERVER_JSON: &str = "server.json";
 
 pub const USAGE: &str = "\
-figcraft-server: Most Interface's collaboration server (files, share links, live sessions)
+figcraft-server: A.CBRN! Interface's collaboration server (files, share links, live sessions)
 
 Usage:
   figcraft-server [serve] [--listen ADDR] [--data DIR] [--public-url URL] [--config FILE]
@@ -202,7 +202,7 @@ pub fn run(cli: &Cli) -> Result<String, String> {
     let cfg = &cli.config;
     match &cli.command {
         Command::Help => Ok(USAGE.to_string()),
-        Command::Version => Ok(format!("most-interface-server {}\n", env!("CARGO_PKG_VERSION"))),
+        Command::Version => Ok(format!("acbrn-interface-server {}\n", env!("CARGO_PKG_VERSION"))),
         Command::Serve => Err("serving runs in the foreground: run figcraft-server without a command".into()),
         Command::Key { rotate } => key(cfg, *rotate),
         Command::Files { sort } => match admin(cfg, Admin::Listing)? {
@@ -281,7 +281,7 @@ fn directory(cfg: &Config, req: PluginReq) -> Result<PluginReply, String> {
 
 fn plugins_table(entries: &[PluginEntry]) -> String {
     if entries.is_empty() {
-        return "No plugins yet (publish one with `most-interface-cli plugin publish FOLDER --server ws://host:port/?key=KEY`).\n".into();
+        return "No plugins yet (publish one with `acbrn-interface-cli plugin publish FOLDER --server ws://host:port/?key=KEY`).\n".into();
     }
     let mut out =
         String::from("ID                                VERSIONS            NAME                  AUTHOR            ACCESS  SIZE       SHA-256\n");
@@ -347,7 +347,7 @@ fn key(cfg: &Config, rotate: bool) -> Result<String, String> {
     if rotate {
         out.push_str("A new server key: the old one no longer works.\n");
     }
-    let _ = writeln!(out, "Publish to this address (in Most Interface: File > Publish to server…):");
+    let _ = writeln!(out, "Publish to this address (in A.CBRN! Interface: File > Publish to server…):");
     let _ = writeln!(out, "  {}?key={key}", public.url());
     let _ = writeln!(out, "Whoever has it can publish files and manage their links: share it only with people you trust.");
     if cfg.open_publish {
@@ -377,7 +377,7 @@ fn used(f: &FileRow) -> u64 {
 
 fn files_table(mut files: Vec<FileRow>, sort: Sort, now: u64) -> String {
     if files.is_empty() {
-        return "No files yet (publish one from Most Interface: File > Publish to server…).\n".into();
+        return "No files yet (publish one from A.CBRN! Interface: File > Publish to server…).\n".into();
     }
     match sort {
         Sort::Id => {}
@@ -426,7 +426,7 @@ fn day(secs: u64) -> String {
 
 fn links_table(links: &[LinkInfo]) -> String {
     if links.is_empty() {
-        return "No links (make one with `most-interface-server links create FILE --access view`).\n".into();
+        return "No links (make one with `acbrn-interface-server links create FILE --access view`).\n".into();
     }
     let mut out = String::from("LINK              ACCESS  CREATED               LABEL\n");
     for l in links {

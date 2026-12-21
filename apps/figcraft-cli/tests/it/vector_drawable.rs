@@ -1,10 +1,10 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! `figcraft-cli export … -o out.xml` (Android Vector Drawable) end to end.
 
 use std::process::Command;
 
 fn bin() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_most-interface-cli"))
+    Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"))
 }
 
 #[test]
@@ -17,7 +17,7 @@ fn xml_export_writes_a_drawable_and_prints_its_notes() {
         r##"{"command":"shape.rectangle","params":{"x":0,"y":0,"width":24,"height":24,"name":"Dot","props":{"fill":"#ff0000","effects":[{"type":"dropShadow"}]}}}"##,
     )
     .unwrap();
-    let file = d.join("doc.mostinterface");
+    let file = d.join("doc.acbrninterface");
     let out = bin().arg("run").arg(&script).arg("--out").arg(&file).output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
 

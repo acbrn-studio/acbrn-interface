@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
 # Contributors in the About window
 
-**About ▸ Contributors** credits everyone who contributed to Most Interface, and **About ▸ Models** credits
+**About ▸ Contributors** credits everyone who contributed to A.CBRN! Interface, and **About ▸ Models** credits
 the AI models named in `Co-Authored-By` trailers.
 
 ## Decision

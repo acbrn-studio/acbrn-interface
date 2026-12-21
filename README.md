@@ -1,10 +1,10 @@
-<!-- Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
 
 <p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/com.grupomostmexico.mostinterface.png" width="128" height="128" alt="Most Interface icon: an engraved chameleon on a mint-green tile">
+  <img src="assets/app-icon/hicolor/256x256/apps/com.acbrn.interface.png" width="128" height="128" alt="A.CBRN! Interface icon: an engraved chameleon on a mint-green tile">
 </p>
 
-<h1 align="center">Most Interface</h1>
+<h1 align="center">A.CBRN! Interface</h1>
 
 <p align="center">
   <b>Interface design and prototyping: open source, collaborative and built in pure Rust.</b><br>
@@ -16,8 +16,8 @@
 <br>
 
 <p align="center">
-  <img src="docs/images/shot-1-hero.png" alt="Most Interface in its dark theme editing the Ridgeline hiking app: three phone screens (Home in light mode, a trail detail page and Home in dark mode) on the canvas, the Featured trail card instance selected, the layers panel showing the screen's auto layout tree, and the Design panel showing the instance's Fill and Hug auto layout sizing, its Theme variable mode and a fill bound to the surface colour variable" width="100%">
-  <br><sub><b>Ridgeline</b>: auto layout screens built from components, with Light and Dark modes from one set of colour variables · <code>examples/ridgeline-app.mostinterface</code></sub>
+  <img src="docs/images/shot-1-hero.png" alt="A.CBRN! Interface in its dark theme editing the Ridgeline hiking app: three phone screens (Home in light mode, a trail detail page and Home in dark mode) on the canvas, the Featured trail card instance selected, the layers panel showing the screen's auto layout tree, and the Design panel showing the instance's Fill and Hug auto layout sizing, its Theme variable mode and a fill bound to the surface colour variable" width="100%">
+  <br><sub><b>Ridgeline</b>: auto layout screens built from components, with Light and Dark modes from one set of colour variables · <code>examples/ridgeline-app.acbrninterface</code></sub>
 </p>
 
 <br>
@@ -37,7 +37,7 @@
     </td>
     <td width="25%" valign="top">
       <h3>🔌 Offline and private</h3>
-      Your files are plain <code>.mostinterface</code> archives on your own disk. No account, no telemetry, and nothing leaves your computer unless you share a file (<a href="#privacy-and-online-sharing">what sharing sends where</a>). SVG, PNG, JPG, WebP and PDF in and out; <code>.fig</code> files open (best effort), and so do designs exported as the public REST API file JSON, with their prototypes and variables.
+      Your files are plain <code>.acbrninterface</code> archives on your own disk. No account, no telemetry, and nothing leaves your computer unless you share a file (<a href="#privacy-and-online-sharing">what sharing sends where</a>). SVG, PNG, JPG, WebP and PDF in and out; <code>.fig</code> files open (best effort), and so do designs exported as the public REST API file JSON, with their prototypes and variables.
     </td>
     <td width="25%" valign="top">
       <h3>🤖 Agent-ready</h3>
@@ -54,27 +54,27 @@
 <tr>
 <td width="50%" valign="top">
   <img src="docs/images/shot-2-components.png" alt="The Ridgeline UI design system open with the Assets panel on the left showing live thumbnails of the Button, Difficulty, Search field, Toggle and icon components; a Button component set of nine variants laid out in a three-by-three grid auto layout is selected, and the Design panel lists its Style (Primary, Tonal, Outline) and State (Default, Hover, Disabled) variant properties" width="100%">
-  <p align="center"><sub><b>Components and variants</b>: component sets, variant properties and the Assets panel · <code>examples/ridgeline-design-system.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Components and variants</b>: component sets, variant properties and the Assets panel · <code>examples/ridgeline-design-system.acbrninterface</code></sub></p>
 </td>
 <td width="50%" valign="top">
   <img src="docs/images/shot-3-prototype.png" alt="Four onboarding phone screens in the Prototype tab, joined by green connection curves from the Get started, Continue, Allow location and Not now buttons to the next screens; the Get started button is selected and the Prototype panel shows its On click, Navigate to 2 Interests interaction" width="100%">
-  <p align="center"><sub><b>Prototyping</b>: connections, transitions, back actions and a flow · <code>examples/ridgeline-onboarding.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Prototyping</b>: connections, transitions, back actions and a flow · <code>examples/ridgeline-onboarding.acbrninterface</code></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
   <img src="docs/images/shot-4-devmode.png" alt="Dev Mode on the Ridgeline home screen: the frame carries a Ready for dev badge, a Development annotation callout points at the featured trail card, a trail row instance is selected and the Inspect panel shows a Playground preview of it and generated React code with a TrailRow props interface and the instance's title and details values" width="100%">
-  <p align="center"><sub><b>Dev Mode</b>: ready-for-dev status, annotations and React code where component properties become props · <code>examples/ridgeline-app.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Dev Mode</b>: ready-for-dev status, annotations and React code where component properties become props · <code>examples/ridgeline-app.acbrninterface</code></sub></p>
 </td>
 <td width="50%" valign="top">
   <img src="docs/images/shot-5-vector.png" alt="Vector edit mode on a wave path with a gradient, tapered variable-width stroke: its anchor points, Bezier handles and the transform box of the selected points are visible, with the vector edit toolbar at the bottom; above it are a boolean-built mountain mark and an angular-gradient knot of excluded rings" width="100%">
-  <p align="center"><sub><b>Vector networks</b>: points and handles, variable-width strokes, booleans that stay editable · <code>examples/glass-and-vectors.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Vector networks</b>: points and handles, variable-width strokes, booleans that stay editable · <code>examples/glass-and-vectors.acbrninterface</code></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
   <img src="docs/images/shot-6-dashboard-light.png" alt="The light UI theme with a web analytics dashboard for a fictional trail operator: a dark sidebar, KPI cards with sparklines, a grouped bar chart, a donut chart, a table of top trails and an area chart, with the frame's 12-column layout grid showing as tinted columns and its fill linked to a paint style" width="100%">
-  <p align="center"><sub><b>Layout grids and styles, light theme</b>: a 12-column grid, paint, text, effect and grid styles, charts drawn from shapes · <code>examples/ridgeline-studio-dashboard.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Layout grids and styles, light theme</b>: a 12-column grid, paint, text, effect and grid styles, charts drawn from shapes · <code>examples/ridgeline-studio-dashboard.acbrninterface</code></sub></p>
 </td>
 <td width="50%" valign="top">
   <img src="docs/images/shot-7-collab.png" alt="A live session seen from one participant's window: avatars of three people in the top right, a Priya Nair is spotlighting banner with a Follow button, Priya's green cursor and selection outline on the dark home screen's trail card, and Jonas Ortiz's purple cursor and selection on the Start hike button with his cursor chat bubble asking whether the button should stay pinned while scrolling" width="100%">
@@ -88,15 +88,15 @@
 </td>
 <td width="50%" valign="top">
   <img src="docs/images/shot-9-devmode-measure.png" alt="Dev Mode on the Ridgeline home screen with the featured trail card selected: red redlines kept on the canvas show 118.3 from the card to the search field, 62.1 from the card to the first trail row and 256.3 along the card's left side, and the Inspect panel's Measurements section lists the three with their values under an Add measurement menu" width="100%">
-  <p align="center"><sub><b>Dev Mode measurements</b>: redlines placed between layers or along a side, saved in the file and following the layers · <code>examples/ridgeline-app.mostinterface</code></sub></p>
+  <p align="center"><sub><b>Dev Mode measurements</b>: redlines placed between layers or along a side, saved in the file and following the layers · <code>examples/ridgeline-app.acbrninterface</code></sub></p>
 </td>
 </tr>
 </table>
 
-## Made in Most Interface
+## Made in A.CBRN! Interface
 
-Every design below was built entirely through Most Interface's command API, the same one the MCP server
-exposes to agents, and exported at 2x by Most Interface's own renderer. The source files are in
+Every design below was built entirely through A.CBRN! Interface's command API, the same one the MCP server
+exposes to agents, and exported at 2x by A.CBRN! Interface's own renderer. The source files are in
 [`examples/`](examples).
 
 <table>
@@ -181,11 +181,11 @@ Every menu item, tool and gesture runs a command from one registry of 400+ comma
 
 ```sh
 # Headless: render and export
-figcraft-cli render landing.mostinterface -o landing.png --scale 2
-figcraft-cli export landing.mostinterface -o out/ --format svg
+figcraft-cli render landing.acbrninterface -o landing.png --scale 2
+figcraft-cli export landing.acbrninterface -o out/ --format svg
 
 # Run a script of commands without a window
-figcraft-cli run build-card.json --out card.mostinterface
+figcraft-cli run build-card.json --out card.acbrninterface
 
 # Every command, with its parameters
 figcraft-cli commands --filter autoLayout
@@ -214,7 +214,7 @@ The desktop app also offers a loopback-only control channel (`figcraft --control
 ## Get started
 
 ```sh
-git clone https://github.com/mapachstudio/most-interface
+git clone https://github.com/acbrn-studio/acbrn-interface
 cd figcraft
 cargo run --release -p figcraft            # the desktop app
 cargo run --release -p figcraft-server     # the collaboration server (docs/server.md)
@@ -222,7 +222,7 @@ cargo test --workspace                     # the test suite
 cargo xtask ci                             # fmt, clippy, tests, layering and asset checks
 ```
 
-Fonts for the UI and the Text tool come from [craft-fonts](https://github.com/storytold/craft-fonts), cloned next to this repository (`../craft-fonts`); without it Most Interface falls back to your system fonts.
+Fonts for the UI and the Text tool come from [craft-fonts](https://github.com/storytold/craft-fonts), cloned next to this repository (`../craft-fonts`); without it A.CBRN! Interface falls back to your system fonts.
 
 ```sh
 git clone https://github.com/storytold/craft-fonts ../craft-fonts
@@ -236,13 +236,13 @@ For the web build, install [trunk](https://trunkrs.dev/) and run `cargo xtask wa
 
 New contributors and AI agents: start with [`AGENTS.md`](AGENTS.md), then [`docs/`](docs/).
 
-Installers for macOS (universal, signed and notarized), Windows (x64, x86 and arm64), Linux (AppImage, `.deb`, `.rpm`, Flatpak and tarball), FreeBSD and the web are attached to each [GitHub release](https://github.com/mapachstudio/most-interface/releases). Maintainers: [`docs/releasing.md`](docs/releasing.md) explains how releases are built, signed and published.
+Installers for macOS (universal, signed and notarized), Windows (x64, x86 and arm64), Linux (AppImage, `.deb`, `.rpm`, Flatpak and tarball), FreeBSD and the web are attached to each [GitHub release](https://github.com/acbrn-studio/acbrn-interface/releases). Maintainers: [`docs/releasing.md`](docs/releasing.md) explains how releases are built, signed and published.
 
 > [!IMPORTANT]
 
 ## Privacy and online sharing
 
-Most Interface works offline: it has no account and no telemetry, and it contacts no server until you
+A.CBRN! Interface works offline: it has no account and no telemetry, and it contacts no server until you
 share or join a file. Live sessions are a **preview**. Before you share anything that matters,
 know what sharing does:
 
@@ -267,16 +267,16 @@ The default server's terms are in [`docs/online-sharing-terms.md`](docs/online-s
 
 ## License and credits
 
-Most Interface is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the FigCraft contributors; modificaciones Copyright (c) 2026 Grupo MOST. Required notices are in [NOTICE](NOTICE).
+A.CBRN! Interface is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 ArtCraft Team and the FigCraft contributors; modificaciones Copyright (c) 2026 A.CBRN! Creative Studio. Required notices are in [NOTICE](NOTICE).
 
-Every icon in Most Interface is drawn in code or made for this project, and bundled fonts, images and other
+Every icon in A.CBRN! Interface is drawn in code or made for this project, and bundled fonts, images and other
 assets keep their own open licenses; each one is listed with its author, source and license in
 [ATTRIBUTION.md](ATTRIBUTION.md).
 
-**ArtCraft**, **FigCraft** and the ArtCraft logos are trademarks of the ArtCraft Team — not ours — and are not covered by this license. Their brand licence requires every modified version to remove them, and this one has: `docs/brand/` is gone and the application icon is our own drawing. The Most Interface name and icon belong to Grupo MOST.
+**ArtCraft**, **FigCraft** and the ArtCraft logos are trademarks of the ArtCraft Team — not ours — and are not covered by this license. Their brand licence requires every modified version to remove them, and this one has: `docs/brand/` is gone and the application icon is our own drawing. The A.CBRN! Interface name and icon belong to A.CBRN! Creative Studio.
 
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=mapachstudio/most-interface&type=Date&legend=top-left)](https://www.star-history.com/?repos=storytold%2Ffigcraft&type=date&legend=top-left)
+[![Star History Chart](https://api.star-history.com/svg?repos=acbrn-studio/acbrn-interface&type=Date&legend=top-left)](https://www.star-history.com/?repos=storytold%2Ffigcraft&type=date&legend=top-left)

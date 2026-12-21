@@ -1,14 +1,14 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Penpot prototype interactions and flows, mapped to Most Interface's native prototype model.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! Penpot prototype interactions and flows, mapped to A.CBRN! Interface's native prototype model.
 //!
 //! Penpot stores an interaction on the shape that fires it: an event type (`click`,
 //! `mouse-press`, `mouse-over`, `mouse-enter`, `mouse-leave`, `after-delay`), an action
 //! type (`navigate`, `open-overlay`, `toggle-overlay`, `close-overlay`, `prev-screen`,
-//! `open-url`), the destination shape and an optional animation. Most Interface models the same
+//! `open-url`), the destination shape and an optional animation. A.CBRN! Interface models the same
 //! idea as an [`Interaction`] (a trigger plus a list of actions) and a [`Flow`] (a named
 //! starting frame on a page).
 //!
-//! A destination is a Penpot shape id, but a Most Interface action points at a node id. The
+//! A destination is a Penpot shape id, but a A.CBRN! Interface action points at a node id. The
 //! importer therefore keeps the Penpot source of every interaction in the layer's metadata
 //! and reads it back once every page is in the document, when the Penpot ids can be
 //! resolved to node ids (see [`resolve_destinations`]).
@@ -33,11 +33,11 @@ const MAX_FLOWS: usize = 8;
 /// Longest stored interaction source for one shape, in bytes.
 const MAX_INTERACTION_SOURCE: usize = 64 * 1024;
 
-/// Penpot's `event-type` names, mapped to Most Interface's triggers.
+/// Penpot's `event-type` names, mapped to A.CBRN! Interface's triggers.
 fn penpot_trigger(event: Option<&str>, delay_ms: Option<u32>) -> Option<Trigger> {
     match event? {
         "click" => Some(Trigger::OnClick),
-        // "mouse-press" fires while the pointer is held: Most Interface's "while pressing".
+        // "mouse-press" fires while the pointer is held: A.CBRN! Interface's "while pressing".
         "mouse-press" => Some(Trigger::OnPress),
         // "mouse-over" fires while the pointer is over the shape.
         "mouse-over" => Some(Trigger::OnHover),
@@ -49,7 +49,7 @@ fn penpot_trigger(event: Option<&str>, delay_ms: Option<u32>) -> Option<Trigger>
     }
 }
 
-/// Penpot's `overlay-pos-type` names, mapped to Most Interface's overlay positions.
+/// Penpot's `overlay-pos-type` names, mapped to A.CBRN! Interface's overlay positions.
 fn penpot_overlay_position(position: Option<&str>) -> Option<OverlayPosition> {
     Some(match position? {
         "manual" => OverlayPosition::Manual,
@@ -92,9 +92,9 @@ fn is_overlay(kind: &PenpotActionKind) -> bool {
     matches!(kind, PenpotActionKind::OpenOverlay | PenpotActionKind::ToggleOverlay)
 }
 
-/// Penpot's animation kinds, mapped to Most Interface's transitions.
+/// Penpot's animation kinds, mapped to A.CBRN! Interface's transitions.
 ///
-/// Penpot animates a navigation with `dissolve`, `slide` or `push`; Most Interface's `SlideIn`
+/// Penpot animates a navigation with `dissolve`, `slide` or `push`; A.CBRN! Interface's `SlideIn`
 /// and `SlideOut` are the closest to Penpot's `slide`, whose `way` says whether the new
 /// screen comes in or the old one goes out.
 fn penpot_transition(animation: Option<&Value>, overlay: bool) -> (Transition, u32, Easing) {
@@ -114,7 +114,7 @@ fn penpot_transition(animation: Option<&Value>, overlay: bool) -> (Transition, u
         Some("ease-in-out") => Easing::EaseInOut,
         _ => Easing::Linear,
     };
-    // Penpot's direction names the way the screen moves, as Most Interface's does.
+    // Penpot's direction names the way the screen moves, as A.CBRN! Interface's does.
     let direction = match animation.get("direction").and_then(Value::as_str) {
         Some("right") => Direction::Right,
         Some("up") => Direction::Top,
@@ -161,7 +161,7 @@ fn penpot_action(item: &Value, kind: &PenpotActionKind) -> Option<(Action, Optio
         PenpotActionKind::OpenOverlay => {
             let position = penpot_overlay_position(item.get("overlayPosType").and_then(Value::as_str))?;
             // A manual overlay sits at an explicit offset from the layer it was opened
-            // from. Most Interface measures that offset from the top-left of the opening layer.
+            // from. A.CBRN! Interface measures that offset from the top-left of the opening layer.
             let offset = match (position, item.get("overlayPosition")) {
                 (OverlayPosition::Manual, Some(p)) => {
                     let x = p.get("x").and_then(Value::as_f64).unwrap_or(0.0);
@@ -199,19 +199,19 @@ pub(super) fn shape_interactions(items: &[Value], warnings: &mut Vec<String>) ->
     for item in items.iter().take(MAX_INTERACTIONS) {
         let event = item.get("eventType").and_then(Value::as_str);
         let Some(trigger) = penpot_trigger(event, item.get("delay").and_then(Value::as_u64).map(|d| d.min(u64::from(MAX_DELAY_MS)) as u32)) else {
-            warnings.push(format!("Penpot interaction with event type '{}' has no Most Interface equivalent and was skipped", event.unwrap_or("unknown")));
+            warnings.push(format!("Penpot interaction with event type '{}' has no A.CBRN! Interface equivalent and was skipped", event.unwrap_or("unknown")));
             continue;
         };
         let Some(kind) = penpot_action_kind(item.get("actionType").and_then(Value::as_str)) else {
             warnings.push(format!(
-                "Penpot interaction with action type '{}' has no Most Interface equivalent and was skipped",
+                "Penpot interaction with action type '{}' has no A.CBRN! Interface equivalent and was skipped",
                 item.get("actionType").and_then(Value::as_str).unwrap_or("unknown")
             ));
             continue;
         };
         let Some((action, destination)) = penpot_action(item, &kind) else {
             warnings.push(format!(
-                "Penpot interaction with action type '{}' has no Most Interface equivalent and was skipped",
+                "Penpot interaction with action type '{}' has no A.CBRN! Interface equivalent and was skipped",
                 item.get("actionType").and_then(Value::as_str).unwrap_or("unknown")
             ));
             continue;
@@ -251,7 +251,7 @@ fn stored_interactions(node: &figcraft_doc::Node) -> Option<Vec<Value>> {
 /// the document.
 ///
 /// The importer keeps each shape's Penpot interactions in its metadata. Once the document
-/// is complete the Penpot ids are replaced by the Most Interface node ids they name, so the
+/// is complete the Penpot ids are replaced by the A.CBRN! Interface node ids they name, so the
 /// prototype player can follow them. A destination that names no layer is dropped, and an
 /// interaction left with no action is removed.
 pub(super) fn resolve_destinations(doc: &mut Document, by_penpot_id: &BTreeMap<String, NodeId>, warnings: &mut Vec<String>) {
@@ -303,7 +303,7 @@ pub(super) fn resolve_destinations(doc: &mut Document, by_penpot_id: &BTreeMap<S
         }
     }
     if mapped > 0 {
-        warnings.push(format!("Imported {mapped} Penpot prototype connection(s) as working Most Interface interactions"));
+        warnings.push(format!("Imported {mapped} Penpot prototype connection(s) as working A.CBRN! Interface interactions"));
     }
     if missing > 0 {
         warnings.push(format!("{missing} Penpot prototype destination(s) named no layer in the file; those connections were skipped"));
@@ -324,9 +324,9 @@ fn replace_dest(action: Action, dest: NodeId) -> Action {
     }
 }
 
-/// Read a page's Penpot `flows` and turn them into Most Interface flows.
+/// Read a page's Penpot `flows` and turn them into A.CBRN! Interface flows.
 ///
-/// A Penpot flow names the frame the prototype starts at. Most Interface's flow needs a node id,
+/// A Penpot flow names the frame the prototype starts at. A.CBRN! Interface's flow needs a node id,
 /// so the Penpot frame id is resolved through `by_penpot_id`.
 pub(super) fn page_flows(doc: &Document, flows: &Value, by_penpot_id: &BTreeMap<String, NodeId>, warnings: &mut Vec<String>) -> Vec<Flow> {
     let mut out = Vec::new();

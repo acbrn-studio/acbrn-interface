@@ -1,12 +1,12 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! The Most Interface egui frontend.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! The A.CBRN! Interface egui frontend.
 //!
 //! A thin shell over [`figcraft_engine::Session`]: panels read engine state and act by running
 //! commands; the canvas forwards pointer events to the engine's tools and draws overlays. Nothing
 //! below this crate knows about egui, so the frontend can be replaced.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-/// Most Interface as craft-update knows it, with its 128 px icon and accent colour: the update
+/// A.CBRN! Interface as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
@@ -14,22 +14,22 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     //
     // Aquel descriptor es el SUYO: su nombre, «by ArtCraft» y, sobre todo,
     // `repo: "storytold/figcraft"`, que su propia documentación define como «el
-    // único repositorio del que se descargan releases». Con eso, Most Interface
+    // único repositorio del que se descargan releases». Con eso, A.CBRN! Interface
     // consultaba las versiones de ellos, enseñaba su marca en el aviso de
     // actualización y se ofrecía a instalar su binario encima del nuestro.
     // Visto al abrir el .dmg que compiló el CI, no leyendo código: los
     // textos venían de la respuesta del servidor.
-    id: "most-interface",
-    name: "Most Interface",
+    id: "acbrn-interface",
+    name: "A.CBRN! Interface",
     tagline: "Interface design and prototyping",
-    repo: "mapachstudio/most-interface",
+    repo: "acbrn-studio/acbrn-interface",
     // Sin nombres anteriores: los artefactos de la obra original no son
     // nuestros y no se deben reclamar como versiones previas de esto.
     former_ids: &[],
     former_names: &[],
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.grupomostmexico.mostinterface.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.acbrn.interface.png")),
     accent: Some([0x7C, 0x3A, 0xED]),
-    developer: "Grupo MOST",
+    developer: "A.CBRN! Creative Studio",
 };
 
 pub mod a11y;
@@ -572,7 +572,7 @@ pub struct UiState {
     /// Dev Mode: annotations on the canvas and the ready-for-dev list.
     pub dev: dev_mode::DevUi,
 
-    /// What Most Interface last put on the system clipboard: when the clipboard still holds it, a paste
+    /// What A.CBRN! Interface last put on the system clipboard: when the clipboard still holds it, a paste
     /// uses our copied layers; anything else there (an image, SVG, text) came from another app.
     /// `None` also means a programmatic copy changed the engine clipboard without writing the OS
     /// clipboard, so the system text is no longer known to be ours.
@@ -747,7 +747,7 @@ pub(crate) struct PendingAck {
     pub(crate) reply: ControlReply,
 }
 
-/// The whole Most Interface UI.
+/// The whole A.CBRN! Interface UI.
 pub struct FigApp {
     pub session: Session,
     pub ui: UiState,

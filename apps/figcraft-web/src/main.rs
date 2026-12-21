@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Most Interface in the browser.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! A.CBRN! Interface in the browser.
 //!
 //! Runs the same [`figcraft_ui_egui::FigApp`] as the desktop app through eframe's web runner
 //! (wgpu: WebGPU where available, WebGL2 otherwise). Build with `trunk build --release` from this
@@ -16,20 +16,20 @@
 //!   computer…", Chromium's Local Font Access) the computer's, each read when text uses it
 //!   (`local_fonts.rs`);
 //! - live sessions: it joins sessions a desktop app hosts (File ▸ Join live session…) and files on
-//!   a `most-interface-server`, and publishes files to a server (Share ▸ Online, Share ▸ Publish to
+//!   a `acbrn-interface-server`, and publishes files to a server (Share ▸ Online, Share ▸ Publish to
 //!   server…), but can't host a session. A page served over `https://` reaches only `wss://`
 //!   servers and the same computer (browsers block `ws://` from secure pages); serve it over
 //!   `http://` on a trusted network to reach plain `ws://` hosts on other machines.
-//! - host mode: `?host=parent` (a same-origin page embedding Most Interface in an `<iframe>`) or
+//! - host mode: `?host=parent` (a same-origin page embedding A.CBRN! Interface in an `<iframe>`) or
 //!   `data-host="page"` on the canvas (the page's own document) hands the page the app's files
 //!   instead of downloading them and reports unsaved changes (`host`);
 //! - live sessions: it joins sessions a desktop app hosts (File ▸ Join live session…) but can't
 //!   host one. A page served over `https://` can only reach sessions on the same computer
 //!
 //! URL query flags: `?webgl` forces the WebGL2 backend instead of WebGPU; `?control` installs
-//! `window.mostinterface`, the page's control channel (`api.rs`), which is off without it; `?host=parent`
+//! `window.acbrninterface`, the page's control channel (`api.rs`), which is off without it; `?host=parent`
 //! (inside an `<iframe>`) talks to a same-origin parent page instead: it sends the document to open
-//! and stores what Most Interface saves. `&author=` names the user for comments and board notes in either
+//! and stores what A.CBRN! Interface saves. `&author=` names the user for comments and board notes in either
 //! host mode.
 //!
 //! URL fragment: `#join=<invite link or join code>` joins that live session once the page has
@@ -69,5 +69,5 @@ fn main() {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
-    eprintln!("most-interface-web only runs in the browser: build it with `trunk build --release` in apps/figcraft-web");
+    eprintln!("acbrn-interface-web only runs in the browser: build it with `trunk build --release` in apps/figcraft-web");
 }

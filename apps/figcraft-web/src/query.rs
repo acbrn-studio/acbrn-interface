@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! The page's URL: the invite link its fragment names, and the flags its query sets; and the server
 //! the page names for itself.
 
@@ -16,8 +16,8 @@ pub fn join_link(fragment: &str) -> Option<&str> {
     fragment.get(start + "join=".len()..).filter(|link| !link.is_empty() && link.len() <= MAX)
 }
 
-/// The server a page names for itself in `<meta name="most-interface-server" content="wss://…/">` (a
-/// host serving the browser build beside its own `most-interface-server`): the page's default for online
+/// The server a page names for itself in `<meta name="acbrn-interface-server" content="wss://…/">` (a
+/// host serving the browser build beside its own `acbrn-interface-server`): the page's default for online
 /// sharing, join codes and the team list. Only a `ws://` or `wss://` address without a query (no
 /// key can ride in it), at most 512 characters; anything else is ignored.
 pub fn page_server(content: &str) -> Option<String> {
@@ -27,7 +27,7 @@ pub fn page_server(content: &str) -> Option<String> {
 }
 
 /// Whether `search` (`location.search`, with or without its `?`) has a `control` entry (`?control`,
-/// or `?control=…` with any value): the page's control channel, `window.mostinterface`, is installed only
+/// or `?control=…` with any value): the page's control channel, `window.acbrninterface`, is installed only
 /// when it is asked for.
 pub fn control(search: &str) -> bool {
     search.strip_prefix('?').unwrap_or(search).split('&').any(|entry| entry.split('=').next() == Some("control"))

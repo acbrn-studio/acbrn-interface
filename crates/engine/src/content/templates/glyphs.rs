@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Original icons for the starter templates: each is one outline drawn for Most Interface from straight
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! Original icons for the starter templates: each is one outline drawn for A.CBRN! Interface from straight
 //! lines, arcs and simple curves on a 24 px grid (2 px margin, 2 px round strokes).
 
 /// An icon: its name and its outline as SVG path data on the 24 px grid.

@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
-//! Sketch shared styles → Most Interface styles; Color Variables (swatches) → colour variables.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+//! Sketch shared styles → A.CBRN! Interface styles; Color Variables (swatches) → colour variables.
 
 use figcraft_doc::color::PaintKind;
 use figcraft_doc::{Document, Node, StyleKind};

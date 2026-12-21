@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0. -->
 # egui 0.37 local implementation — stage 1 notes and follow-ups
 
 Current candidate font pin: `37827adc41fd165f9a9234ac40f94dbad353aa69` restores the complete prior Latin catalog
@@ -117,7 +117,7 @@ Human review and human merge are required; no publication is authorized by this 
 
 ## Outgoing IME surrounding text (E21b/P7b)
 
-Implemented for Most Interface's one custom IME producer, `shortcuts::ime_output`, against the reviewed
+Implemented for A.CBRN! Interface's one custom IME producer, `shortcuts::ime_output`, against the reviewed
 fork API. The descriptor now carries:
 
 - a stable owner `(document uid, text node)` and the engine's `TextEdit::editing_session` as the
@@ -174,7 +174,7 @@ not a passing claim.
 - The committed root `[patch.crates-io]` table pins the egui family and winit to
   immutable published fork revisions. `craft-window` is pinned to the reviewed
   craft-libs revision targeting egui 0.37; its optional `egui` feature stays disabled
-  because Most Interface needs only the frame probe.
+  because A.CBRN! Interface needs only the frame probe.
 - `Cargo.lock` is committed and resolves the canonical Git sources without local
   path overrides. Use `--locked`; the earlier parent integration config is not
   required to reproduce this graph.

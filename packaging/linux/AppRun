@@ -1,24 +1,24 @@
 #!/bin/sh
-# Most Interface AppImage entry point (packaging/linux/AppRun; installed by package.sh).
+# A.CBRN! Interface AppImage entry point (packaging/linux/AppRun; installed by package.sh).
 #
 # On Wayland the compositor resolves a window's dock icon by taking the window's
-# app_id (com.grupomostmexico.mostinterface) and looking up an installed .desktop file.
+# app_id (com.acbrn.interface) and looking up an installed .desktop file.
 # An AppImage installs nothing, so every AppImage run would otherwise show the
 # generic "Wayland" icon. Best-effort desktop integration: on first run
 # (and whenever the AppImage's path changes) install the .desktop entry and the
 # hicolor icons into $XDG_DATA_HOME, then launch. Every failure here must leave
-# the launch untouched. Opt out with MOST_INTERFACE_NO_DESKTOP_INTEGRATION=1.
+# the launch untouched. Opt out with ACBRN_INTERFACE_NO_DESKTOP_INTEGRATION=1.
 #
-# `Most Interface.AppImage cli <args>` runs the bundled headless most-interface-cli with <args>
+# `A.CBRN! Interface.AppImage cli <args>` runs the bundled headless acbrn-interface-cli with <args>
 # (e.g. `cli mcp`) instead of the app, without touching the desktop.
 
 set -u
 
 APPDIR="$(dirname "$(readlink -f "$0")")"
-DESK_ID=com.grupomostmexico.mostinterface
+DESK_ID=com.acbrn.interface
 
 integrate() {
-  case "${MOST_INTERFACE_NO_DESKTOP_INTEGRATION:-}" in
+  case "${ACBRN_INTERFACE_NO_DESKTOP_INTEGRATION:-}" in
     1 | true | yes) return 0 ;;
   esac
   # The AppImage runtime exports $APPIMAGE; without it (an extracted AppDir) there
@@ -75,13 +75,13 @@ integrate() {
 # desktop integration, straight to the binary.
 if [ "${1:-}" = cli ]; then
   shift
-  cli="$APPDIR/usr/bin/most-interface-cli"
+  cli="$APPDIR/usr/bin/acbrn-interface-cli"
   if [ ! -x "$cli" ]; then
-    echo "most-interface: this AppImage was built without most-interface-cli" >&2
+    echo "acbrn-interface: this AppImage was built without acbrn-interface-cli" >&2
     exit 127
   fi
   exec "$cli" "$@"
 fi
 
 integrate
-exec "$APPDIR/usr/bin/most-interface" "$@"
+exec "$APPDIR/usr/bin/acbrn-interface" "$@"

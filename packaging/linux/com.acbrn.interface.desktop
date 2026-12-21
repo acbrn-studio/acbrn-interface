@@ -1,0 +1,15 @@
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+[Desktop Entry]
+Type=Application
+Name=A.CBRN! Interface
+GenericName=Interface Design Tool
+Comment=Design and prototype user interfaces
+Exec=acbrn-interface %U
+TryExec=acbrn-interface
+Icon=com.acbrn.interface
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.acbrn.interface
+Categories=Graphics;2DGraphics;VectorGraphics;X-Design;
+Keywords=design;interface;ui;ux;prototype;wireframe;mockup;vector;layout;components;
+MimeType=application/x-acbrn-interface;image/svg+xml;image/png;image/jpeg;application/x-sketch;x-scheme-handler/acbrn-interface;

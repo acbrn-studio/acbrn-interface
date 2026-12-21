@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Headless runs lay text out with the installed fonts, like the desktop app, unless
-//! `--no-system-fonts` or `MOST_INTERFACE_NO_SYSTEM_FONTS=1` opts out.
+//! `--no-system-fonts` or `ACBRN_INTERFACE_NO_SYSTEM_FONTS=1` opts out.
 
 use std::process::Command;
 
@@ -13,12 +13,12 @@ fn run_one(name: &str, step: Value, args: &[&str], opt_out: bool) -> Value {
     std::fs::create_dir_all(&d).unwrap();
     let script = d.join(format!("{name}.json"));
     std::fs::write(&script, json!([step]).to_string()).unwrap();
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_most-interface-cli"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"));
     cmd.arg("run").arg(&script).args(args);
     if opt_out {
-        cmd.env("MOST_INTERFACE_NO_SYSTEM_FONTS", "1");
+        cmd.env("ACBRN_INTERFACE_NO_SYSTEM_FONTS", "1");
     } else {
-        cmd.env_remove("MOST_INTERFACE_NO_SYSTEM_FONTS");
+        cmd.env_remove("ACBRN_INTERFACE_NO_SYSTEM_FONTS");
     }
     let out = cmd.output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
@@ -33,7 +33,7 @@ fn families(args: &[&str], opt_out: bool) -> Vec<String> {
 #[test]
 fn headless_runs_resolve_installed_families_unless_opted_out() {
     let built_in = families(&["--no-system-fonts"], false);
-    assert_eq!(families(&[], true), built_in, "MOST_INTERFACE_NO_SYSTEM_FONTS=1 opts out like the flag");
+    assert_eq!(families(&[], true), built_in, "ACBRN_INTERFACE_NO_SYSTEM_FONTS=1 opts out like the flag");
     // Any family this machine adds (scanned here, in the test); none (CI): nothing to check.
     figcraft_text::scan_system_fonts();
     let Some(installed) = figcraft_text::family_names().into_iter().find(|f| !built_in.contains(f)) else {
@@ -50,22 +50,22 @@ fn headless_runs_resolve_installed_families_unless_opted_out() {
 fn info_lists_the_fonts_a_file_uses_that_are_missing() {
     let d = std::env::temp_dir().join(format!("figcraft-cli-missing-{}", std::process::id()));
     std::fs::create_dir_all(&d).unwrap();
-    let (script, file) = (d.join("make.json"), d.join("doc.mostinterface"));
+    let (script, file) = (d.join("make.json"), d.join("doc.acbrninterface"));
     let text =
         |family: &str| json!({"command": "text.create", "params": {"text": "Hamburgefonstiv", "x": 0, "y": 0, "props": {"fontFamily": family}}});
-    std::fs::write(&script, json!([text("Most Interface Missing CLI"), text("Most Interface Missing CLI")]).to_string()).unwrap();
-    let cli = || Command::new(env!("CARGO_BIN_EXE_most-interface-cli"));
+    std::fs::write(&script, json!([text("A.CBRN! Interface Missing CLI"), text("A.CBRN! Interface Missing CLI")]).to_string()).unwrap();
+    let cli = || Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"));
     let made = cli().arg("run").arg(&script).arg("--out").arg(&file).output().unwrap();
     assert!(made.status.success(), "{}", String::from_utf8_lossy(&made.stderr));
 
     let out = cli().arg("info").arg(&file).arg("--json").output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     let v: Value = serde_json::from_slice(&out.stdout).unwrap();
-    assert_eq!(v["missingFonts"], json!([{"family": "Most Interface Missing CLI", "layers": 2}]));
+    assert_eq!(v["missingFonts"], json!([{"family": "A.CBRN! Interface Missing CLI", "layers": 2}]));
 
     let out = cli().arg("info").arg(&file).output().unwrap();
     let shown = String::from_utf8_lossy(&out.stdout);
-    assert!(shown.contains("missing font \"Most Interface Missing CLI\": 2 text layers"), "{shown}");
+    assert!(shown.contains("missing font \"A.CBRN! Interface Missing CLI\": 2 text layers"), "{shown}");
 }
 
 /// A synthetic `.sketch` file: one page with one Helvetica text.
@@ -80,11 +80,11 @@ fn sketch_imports_keep_to_no_system_fonts() {
     let script = d.join("open.json");
     let steps = json!([{"command": "file.open", "params": {"data": SKETCH, "name": "x.sketch"}}, {"command": "text.fonts"}]);
     std::fs::write(&script, steps.to_string()).unwrap();
-    let out = Command::new(env!("CARGO_BIN_EXE_most-interface-cli"))
+    let out = Command::new(env!("CARGO_BIN_EXE_acbrn-interface-cli"))
         .arg("run")
         .arg(&script)
         .arg("--no-system-fonts")
-        .env_remove("MOST_INTERFACE_NO_SYSTEM_FONTS")
+        .env_remove("ACBRN_INTERFACE_NO_SYSTEM_FONTS")
         .output()
         .unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Interface. Obra original: FigCraft del equipo ArtCraft (https://github.com/storytold/figcraft), Apache-2.0.
 //! Command-line parsing: files, the control port and invite links.
 
 use crate::args::{Args, file_url_path, is_invite, parse};
@@ -10,8 +10,8 @@ fn args(a: &[&str]) -> Vec<String> {
 #[test]
 fn files_and_the_control_port() {
     assert_eq!(parse(&args(&[])), Args::default());
-    let a = parse(&args(&["--control", "4242", "a.mostinterface", "b.svg"]));
-    assert_eq!(a, Args { control: Some(4242), files: args(&["a.mostinterface", "b.svg"]), ..Args::default() });
+    let a = parse(&args(&["--control", "4242", "a.acbrninterface", "b.svg"]));
+    assert_eq!(a, Args { control: Some(4242), files: args(&["a.acbrninterface", "b.svg"]), ..Args::default() });
     // A missing or bad port is ignored, not taken as a file.
     assert_eq!(parse(&args(&["--control"])), Args::default());
     assert_eq!(parse(&args(&["--control", "nope"])).control, None);
@@ -19,18 +19,18 @@ fn files_and_the_control_port() {
 
 #[test]
 fn the_control_port_accepts_the_equals_form() {
-    let a = parse(&args(&["--control=7980", "a.mostinterface"]));
-    assert_eq!(a, Args { control: Some(7980), files: args(&["a.mostinterface"]), ..Args::default() });
+    let a = parse(&args(&["--control=7980", "a.acbrninterface"]));
+    assert_eq!(a, Args { control: Some(7980), files: args(&["a.acbrninterface"]), ..Args::default() });
     // A bad port is ignored, not taken as a file.
     assert_eq!(parse(&args(&["--control=nope"])), Args::default());
 }
 
 #[test]
 fn automation_roots_repeat_and_are_never_files() {
-    let a = parse(&args(&["--automation-read-root", "in", "--automation-write-root=out", "--automation-read-root=more", "a.mostinterface"]));
+    let a = parse(&args(&["--automation-read-root", "in", "--automation-write-root=out", "--automation-read-root=more", "a.acbrninterface"]));
     assert_eq!(a.read_roots, args(&["in", "more"]));
     assert_eq!(a.write_roots, args(&["out"]));
-    assert_eq!(a.files, args(&["a.mostinterface"]));
+    assert_eq!(a.files, args(&["a.acbrninterface"]));
     // A flag without its folder is kept as an empty one, which startup refuses.
     assert_eq!(parse(&args(&["--automation-write-root"])).write_roots, args(&[""]));
 }
@@ -39,12 +39,12 @@ fn automation_roots_repeat_and_are_never_files() {
 fn unknown_flags_are_refused_never_ignored() {
     // #836: a mistyped root flag (or one an older release lacks) must stop the app, not start it
     // unconfined. Both forms, with and without `=`.
-    let a = parse(&args(&["--automation-write-roots", "out", "--automation-write-dir=out", "--verbose", "a.mostinterface"]));
+    let a = parse(&args(&["--automation-write-roots", "out", "--automation-write-dir=out", "--verbose", "a.acbrninterface"]));
     assert_eq!(a.unknown, args(&["--automation-write-roots", "--automation-write-dir=out", "--verbose"]));
     assert!(a.write_roots.is_empty());
     // Single-dash arguments are left as they were (files); after `--` everything is a file.
-    let a = parse(&args(&["--control", "1", "--", "--odd.mostinterface", "--automation-write-root=x"]));
-    assert_eq!(a.files, args(&["--odd.mostinterface", "--automation-write-root=x"]));
+    let a = parse(&args(&["--control", "1", "--", "--odd.acbrninterface", "--automation-write-root=x"]));
+    assert_eq!(a.files, args(&["--odd.acbrninterface", "--automation-write-root=x"]));
     assert!(a.unknown.is_empty() && a.write_roots.is_empty());
 }
 
@@ -55,20 +55,20 @@ fn invite_links_join_instead_of_opening() {
     assert_eq!(a.join.as_deref(), Some(link));
     assert!(a.files.is_empty(), "a link is never opened as a file");
     // How browsers and shells pass it: any case, a slash after `join`, alongside files.
-    let a = parse(&args(&["design.mostinterface", "FIGCRAFT://join/?host=h:1&file=f&token=t"]));
-    assert_eq!(a.files, args(&["design.mostinterface"]));
+    let a = parse(&args(&["design.acbrninterface", "FIGCRAFT://join/?host=h:1&file=f&token=t"]));
+    assert_eq!(a.files, args(&["design.acbrninterface"]));
     assert_eq!(a.join.as_deref(), Some("FIGCRAFT://join/?host=h:1&file=f&token=t"));
-    assert!(is_invite("figcraft:join") && !is_invite("most-interface.svg") && !is_invite("fig") && !is_invite("ü€figcraft:"));
+    assert!(is_invite("figcraft:join") && !is_invite("acbrn-interface.svg") && !is_invite("fig") && !is_invite("ü€figcraft:"));
 }
 
 #[test]
 fn file_urls_are_paths() {
     // What a Linux desktop passes for `%U`.
-    let a = parse(&args(&["file:///home/ada/My%20Designs/a+b.mostinterface", "FILE://localhost/tmp/x.svg"]));
-    assert_eq!(a.files, args(&["/home/ada/My Designs/a+b.mostinterface", "/tmp/x.svg"]), "spaces decoded, plus signs kept");
+    let a = parse(&args(&["file:///home/ada/My%20Designs/a+b.acbrninterface", "FILE://localhost/tmp/x.svg"]));
+    assert_eq!(a.files, args(&["/home/ada/My Designs/a+b.acbrninterface", "/tmp/x.svg"]), "spaces decoded, plus signs kept");
     assert_eq!(file_url_path("file:///%E2%82%AC.png").as_deref(), Some("/€.png"));
-    let win = file_url_path("file:///C:/Designs/a.mostinterface");
-    assert_eq!(win.as_deref(), Some(if cfg!(windows) { "C:/Designs/a.mostinterface" } else { "/C:/Designs/a.mostinterface" }));
+    let win = file_url_path("file:///C:/Designs/a.acbrninterface");
+    assert_eq!(win.as_deref(), Some(if cfg!(windows) { "C:/Designs/a.acbrninterface" } else { "/C:/Designs/a.acbrninterface" }));
     for bad in ["file://server/share/a.svg", "file:///broken%2", "file:///bad%zz", "file:///%FF", "file:", "fi", "ü€file:///x"] {
         assert_eq!(file_url_path(bad), None, "{bad}");
     }
